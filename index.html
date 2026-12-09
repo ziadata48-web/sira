@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+    #splash-gate {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 9999;
+      transition: opacity 0.35s ease;
+    }
+    #splash-gate.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #enter-btn {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #0d9488;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="splash-gate">
+    <h2>sira</h2>
+    <button id="enter-btn" type="button">تشغيل الصوت والدخول</button>
+  </div>
+
+  <audio id="intro-audio" src="https://raw.githubusercontent.com/ziadata48-web/sira/main/.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById('enter-btn');
+    const gate = document.getElementById('splash-gate');
+    const audio = document.getElementById('intro-audio');
+
+    btn.addEventListener('click', () => {
+      audio.play().catch(() => {});
+      gate.classList.add('hidden');
+      setTimeout(() => {
+        gate.style.display = 'none';
+      }, 350);
+    });
+  </script>
+</body>
+</html>
