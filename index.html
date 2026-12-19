@@ -5,382 +5,342 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>sira</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(ellipse at bottom, #1b1136 0%, #0d1326 55%, #060913 100%);
-      color: #ffffff;
+      background: #050711;
+      color: #fff;
       min-height: 100vh;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      position: relative;
       user-select: none;
     }
 
-    #stars-layer {
+    canvas#fx-canvas {
       position: fixed;
       inset: 0;
-      pointer-events: none;
+      width: 100%;
+      height: 100%;
       z-index: 1;
-    }
-
-    .star {
-      position: fixed;
-      border-radius: 50%;
-      background: #ffffff;
       pointer-events: none;
-      animation: twinkle var(--t-dur, 3s) ease-in-out infinite;
     }
 
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(0.8); }
-      50% { opacity: 0.95; transform: scale(1.25); }
-    }
-
-    .aurora {
-      position: fixed;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.22), rgba(168, 85, 247, 0.12), transparent 70%);
-      filter: blur(45px);
-      pointer-events: none;
-      z-index: 2;
-      animation: auroraFloat 7s ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraFloat {
-      0% { transform: translate(-20px, -15px) scale(0.95); }
-      100% { transform: translate(25px, 20px) scale(1.12); }
-    }
-
+    /* شاشة الغلاف: ظرف/مفتاح دخول */
     #splash-gate {
       position: fixed;
       inset: 0;
-      background: rgba(9, 13, 26, 0.95);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
+      z-index: 50;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      z-index: 9999;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      gap: 20px;
+      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.92), rgba(5, 7, 17, 0.98));
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
     #splash-gate.hidden {
       opacity: 0;
-      transform: scale(1.05);
+      transform: scale(1.08);
       pointer-events: none;
+    }
+
+    .envelope-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(251, 113, 133, 0.22), rgba(225, 29, 72, 0.08));
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 44px;
+      box-shadow: 0 0 40px rgba(244, 63, 94, 0.28);
+      animation: floatEnvelope 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
     }
 
     #splash-gate h2 {
       margin: 0;
-      font-size: 38px;
-      letter-spacing: 2px;
-      color: #fda4af;
-      text-shadow: 0 0 24px rgba(251, 113, 133, 0.45);
+      font-size: 34px;
+      color: #fecdd3;
+      letter-spacing: 1px;
     }
 
     #enter-btn {
-      padding: 14px 34px;
+      padding: 14px 36px;
       font-size: 17px;
-      font-weight: bold;
+      font-weight: 700;
       border: 0;
       border-radius: 999px;
-      background: linear-gradient(135deg, #fb7185, #e11d48, #be123c);
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.4);
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     #enter-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 16px 36px rgba(225, 29, 72, 0.55);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 16px 40px rgba(225, 29, 72, 0.6);
     }
 
-    #stage {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transform: scale(0.88);
-      pointer-events: none;
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 20;
-    }
-
-    #stage.show {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .orbit-ring {
-      position: absolute;
-      width: min(360px, 76vw);
-      height: min(360px, 76vw);
-      border-radius: 50%;
-      pointer-events: none;
-      animation: spinOrbit 18s linear infinite;
-    }
-
-    @keyframes spinOrbit {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .orbit-heart {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      font-size: clamp(18px, 3.8vw, 26px);
-      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius, 155px))) rotate(calc(-1 * var(--angle)));
-      filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.7));
-    }
-
-    .center-card {
+    /* المشهد الرئيسي */
+    #scene {
       position: relative;
-      z-index: 5;
+      z-index: 10;
       text-align: center;
-      padding: 28px 34px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 0 30px rgba(251, 113, 133, 0.08);
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 24px;
+      pointer-events: none;
     }
 
-    .love-title {
-      font-size: clamp(36px, 8.5vw, 76px);
-      font-weight: 800;
-      background: linear-gradient(120deg, #ffffff 0%, #fecdd3 45%, #fb7185 100%);
+    #scene.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .typewriter {
+      font-size: clamp(36px, 8.5vw, 78px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #fff 0%, #ffe4e6 45%, #fb7185 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 22px rgba(251, 113, 133, 0.45));
-      animation: softPulse 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 26px rgba(251, 113, 133, 0.55));
+      min-height: 1.2em;
     }
 
-    @keyframes softPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+    .caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.85em;
+      background: #fb7185;
+      margin-right: 6px;
+      vertical-align: -0.08em;
+      animation: blink 0.9s steps(1) infinite;
     }
 
-    .love-sub {
-      margin-top: 10px;
-      font-size: clamp(13px, 2.8vw, 15px);
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: clamp(13px, 2.8vw, 16px);
       color: rgba(255, 255, 255, 0.72);
     }
 
-    .ripple-ring {
+    /* شريط تحكم خفيف في الأسفل */
+    .hud {
       position: fixed;
-      border-radius: 50%;
-      border: 2px solid rgba(251, 113, 133, 0.75);
-      pointer-events: none;
-      z-index: 18;
-      transform: translate(-50%, -50%) scale(0.2);
-      animation: rippleExpand 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes rippleExpand {
-      0% {
-        opacity: 0.9;
-        width: 24px;
-        height: 24px;
-        transform: translate(-50%, -50%) scale(0.3);
-      }
-      100% {
-        opacity: 0;
-        width: 220px;
-        height: 220px;
-        transform: translate(-50%, -50%) scale(1.2);
-      }
-    }
-
-    .floating-heart {
-      position: fixed;
-      pointer-events: none;
-      z-index: 25;
-      transform: translate(-50%, -50%);
-      animation: riseFade var(--dur, 1.8s) ease-out forwards;
-    }
-
-    @keyframes riseFade {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.75);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--drift, 0px)), calc(-50% - 130px)) scale(1.25);
-      }
-    }
-
-    #sound-toggle {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 50;
-      padding: 8px 14px;
-      font-size: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.75);
-      color: #fff;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
       display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .hud button {
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .hud button:hover {
+      background: rgba(255, 255, 255, 0.12);
     }
   </style>
 </head>
 <body>
-  <div id="stars-layer"></div>
-  <div class="aurora"></div>
-
-  <button id="sound-toggle" type="button">🔊 الصوت شغال</button>
+  <canvas id="fx-canvas"></canvas>
 
   <div id="splash-gate">
+    <div class="envelope-badge">💌</div>
     <h2>sira</h2>
-    <button id="enter-btn" type="button">تشغيل الصوت والدخول</button>
+    <button id="enter-btn" type="button">افتح الرسالة وشغّل الصوت</button>
   </div>
 
-  <div id="stage">
-    <div class="orbit-ring" id="orbit-ring"></div>
-    <div class="center-card">
-      <div class="love-title">بحبك يا سيرا</div>
-      <div class="love-sub">اضغط في أي مكان لتشوف القلوب والموجات ✨</div>
-    </div>
+  <div id="scene">
+    <div class="typewriter"><span id="typed-text"></span><span class="caret"></span></div>
+    <div class="subtitle">اضغط في أي مكان لإطلاق ألعاب نارية على شكل قلوب ✨</div>
+  </div>
+
+  <div class="hud" id="hud">
+    <button id="toggle-audio" type="button">🔊 الصوت شغال</button>
+    <button id="replay-btn" type="button">↻ إعادة الكتابة</button>
   </div>
 
   <audio id="intro-audio" src="https://raw.githubusercontent.com/ziadata48-web/sira/main/.mp3" preload="auto" loop></audio>
 
   <script>
-    const btn = document.getElementById('enter-btn');
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
     const gate = document.getElementById('splash-gate');
-    const stage = document.getElementById('stage');
+    const enterBtn = document.getElementById('enter-btn');
+    const scene = document.getElementById('scene');
+    const typedEl = document.getElementById('typed-text');
+    const hud = document.getElementById('hud');
+    const toggleAudio = document.getElementById('toggle-audio');
+    const replayBtn = document.getElementById('replay-btn');
     const audio = document.getElementById('intro-audio');
-    const starsLayer = document.getElementById('stars-layer');
-    const orbitRing = document.getElementById('orbit-ring');
-    const soundToggle = document.getElementById('sound-toggle');
 
-    const heartEmojis = ['❤️', '💖', '💕', '💘', '💓', '💗', '💞'];
-    let isEntered = false;
-    let lastMoveTime = 0;
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+    let entered = false;
+    let typeTimer = null;
 
-    function createStars(count = 55) {
+    window.addEventListener('resize', () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    // نجوم الخلفية
+    const stars = Array.from({ length: 90 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.8 + 0.5,
+      a: Math.random(),
+      s: Math.random() * 0.02 + 0.005
+    }));
+
+    // جسيمات ألعاب نارية على شكل قلوب
+    const particles = [];
+
+    function heartPoint(t, scale) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return { x: x * scale, y: y * scale };
+    }
+
+    function launchHeartFirework(cx, cy, scale = 8) {
+      const palette = ['#fb7185', '#f43f5e', '#fda4af', '#f472b6', '#ffffff'];
+      const count = 42;
       for (let i = 0; i < count; i++) {
-        const star = document.createElement('div');
-        star.className = 'star';
-        const size = (1.5 + Math.random() * 2.5).toFixed(1) + 'px';
-        star.style.width = size;
-        star.style.height = size;
-        star.style.left = (Math.random() * 100) + 'vw';
-        star.style.top = (Math.random() * 100) + 'vh';
-        star.style.setProperty('--t-dur', (2 + Math.random() * 3.5).toFixed(1) + 's');
-        star.style.animationDelay = (Math.random() * 3).toFixed(1) + 's';
-        starsLayer.appendChild(star);
+        const t = (Math.PI * 2 * i) / count;
+        const hp = heartPoint(t, scale);
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: hp.x * 0.06 + (Math.random() - 0.5) * 0.7,
+          vy: hp.y * 0.06 + (Math.random() - 0.5) * 0.7,
+          life: 1,
+          decay: Math.random() * 0.014 + 0.012,
+          size: Math.random() * 3 + 2,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
       }
     }
 
-    function createOrbitHearts(count = 10) {
-      const radius = Math.min(window.innerWidth * 0.36, 165);
-      for (let i = 0; i < count; i++) {
-        const h = document.createElement('div');
-        h.className = 'orbit-heart';
-        h.textContent = heartEmojis[i % heartEmojis.length];
-        h.style.setProperty('--angle', ((360 / count) * i) + 'deg');
-        h.style.setProperty('--radius', radius + 'px');
-        orbitRing.appendChild(h);
+    function animate() {
+      ctx.fillStyle = 'rgba(5, 7, 17, 0.22)';
+      ctx.fillRect(0, 0, w, h);
+
+      // رسم النجوم
+      for (const st of stars) {
+        st.a += st.s;
+        const alpha = 0.35 + Math.sin(st.a) * 0.45;
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
       }
+
+      // رسم ألعاب نارية القلوب
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.97;
+        p.vy *= 0.97;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function typeMessage(text = 'بحبك يا سيرا ❤️') {
+      clearInterval(typeTimer);
+      typedEl.textContent = '';
+      let idx = 0;
+      typeTimer = setInterval(() => {
+        typedEl.textContent += text[idx];
+        idx++;
+        if (idx >= text.length) {
+          clearInterval(typeTimer);
+          launchHeartFirework(w / 2, h / 2 - 10, Math.min(w, h) * 0.017);
+        }
+      }, 115);
     }
 
-    function spawnHeart(x, y, extraSize = 0) {
-      const h = document.createElement('div');
-      h.className = 'floating-heart';
-      h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-      h.style.left = x + 'px';
-      h.style.top = y + 'px';
-      h.style.fontSize = (18 + Math.random() * 14 + extraSize) + 'px';
-      h.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
-      h.style.setProperty('--dur', (1.4 + Math.random() * 0.9).toFixed(2) + 's');
-      document.body.appendChild(h);
-      setTimeout(() => h.remove(), 2400);
-    }
-
-    function spawnRipple(x, y) {
-      const r = document.createElement('div');
-      r.className = 'ripple-ring';
-      r.style.left = x + 'px';
-      r.style.top = y + 'px';
-      document.body.appendChild(r);
-      setTimeout(() => r.remove(), 1000);
-    }
-
-    createStars();
-    createOrbitHearts();
-
-    btn.addEventListener('click', () => {
+    enterBtn.addEventListener('click', () => {
       audio.play().catch(() => {});
       gate.classList.add('hidden');
       setTimeout(() => {
         gate.style.display = 'none';
-        stage.classList.add('show');
-        soundToggle.style.display = 'block';
-        isEntered = true;
-
-        const cx = window.innerWidth / 2;
-        const cy = window.innerHeight / 2;
-        for (let i = 0; i < 16; i++) {
-          setTimeout(() => {
-            spawnHeart(
-              cx + (Math.random() - 0.5) * 180,
-              cy + (Math.random() - 0.5) * 120,
-              8
-            );
-          }, i * 55);
-        }
-      }, 420);
+        scene.classList.add('show');
+        hud.style.display = 'flex';
+        entered = true;
+        typeMessage();
+      }, 450);
     });
 
-    soundToggle.addEventListener('click', (e) => {
+    toggleAudio.addEventListener('click', (e) => {
       e.stopPropagation();
       if (audio.paused) {
         audio.play().catch(() => {});
-        soundToggle.textContent = '🔊 الصوت شغال';
+        toggleAudio.textContent = '🔊 الصوت شغال';
       } else {
         audio.pause();
-        soundToggle.textContent = '🔇 الصوت مكتوم';
+        toggleAudio.textContent = '🔇 الصوت مكتوم';
       }
     });
 
-    window.addEventListener('pointermove', (e) => {
-      if (!isEntered) return;
-      const now = Date.now();
-      if (now - lastMoveTime > 85) {
-        lastMoveTime = now;
-        spawnHeart(e.clientX, e.clientY, 0);
-      }
+    replayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      typeMessage();
     });
 
     window.addEventListener('pointerdown', (e) => {
-      if (!isEntered || e.target === btn || e.target === soundToggle) return;
-      spawnRipple(e.clientX, e.clientY);
-      for (let i = 0; i < 5; i++) {
-        spawnHeart(
-          e.clientX + (Math.random() - 0.5) * 40,
-          e.clientY + (Math.random() - 0.5) * 40,
-          6
-        );
-      }
+      if (!entered || e.target.closest('#hud')) return;
+      launchHeartFirework(e.clientX, e.clientY, 5.5);
     });
   </script>
 </body>
