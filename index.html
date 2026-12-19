@@ -29,7 +29,7 @@
       pointer-events: none;
     }
 
-    /* شاشة الغلاف: ظرف/مفتاح دخول */
+    /* شاشة الغلاف الأولى لتشغيل الصوت */
     #splash-gate {
       position: fixed;
       inset: 0;
@@ -38,38 +38,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
-      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.92), rgba(5, 7, 17, 0.98));
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      gap: 18px;
+      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.94), rgba(5, 7, 17, 0.99));
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
     #splash-gate.hidden {
       opacity: 0;
-      transform: scale(1.08);
+      transform: scale(1.06);
       pointer-events: none;
-    }
-
-    .envelope-badge {
-      width: 96px;
-      height: 96px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(251, 113, 133, 0.22), rgba(225, 29, 72, 0.08));
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      display: grid;
-      place-items: center;
-      font-size: 44px;
-      box-shadow: 0 0 40px rgba(244, 63, 94, 0.28);
-      animation: floatEnvelope 2.8s ease-in-out infinite;
-    }
-
-    @keyframes floatEnvelope {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
     }
 
     #splash-gate h2 {
       margin: 0;
-      font-size: 34px;
+      font-size: 36px;
       color: #fecdd3;
       letter-spacing: 1px;
     }
@@ -92,16 +74,20 @@
       box-shadow: 0 16px 40px rgba(225, 29, 72, 0.6);
     }
 
-    /* المشهد الرئيسي */
+    /* المشهد الداخلي: الخطاب والرسالة اللي بتنزل */
     #scene {
       position: relative;
       z-index: 10;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
       opacity: 0;
-      transform: translateY(18px) scale(0.95);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(18px) scale(0.96);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       padding: 24px;
-      pointer-events: none;
+      width: 100%;
     }
 
     #scene.show {
@@ -109,10 +95,138 @@
       transform: translateY(0) scale(1);
     }
 
+    .envelope-wrap {
+      position: relative;
+      width: min(320px, 84vw);
+      height: 205px;
+      cursor: pointer;
+      perspective: 900px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .envelope-wrap:hover:not(.opened) {
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #9f1239, #881337);
+      border: 1px solid rgba(254, 205, 211, 0.28);
+      box-shadow: 0 22px 55px rgba(225, 29, 72, 0.32);
+    }
+
+    /* الورقة اللي جوه الخطاب وبتنزل لتحت */
+    .letter-sheet {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 10px;
+      height: 170px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+      color: #881337;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transform: translateY(0);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, opacity 0.6s ease 0.9s;
+      z-index: 2;
+    }
+
+    .letter-sheet .mini-heart {
+      font-size: 28px;
+    }
+
+    .letter-sheet .mini-note {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #fb7185 0%, #e11d48 100%);
+      clip-path: polygon(0 32%, 50% 68%, 100% 32%, 100% 100%, 0 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, #fda4af 0%, #f43f5e 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-wrap.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrap.opened .letter-sheet {
+      transform: translateY(155px) scale(1.06);
+      z-index: 6;
+    }
+
+    .envelope-wrap.drop-away {
+      transform: translateY(260px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tap-caption {
+      font-size: clamp(16px, 4vw, 21px);
+      font-weight: 700;
+      color: #fecdd3;
+      text-shadow: 0 0 18px rgba(251, 113, 133, 0.45);
+      transition: opacity 0.4s ease;
+    }
+
+    .tap-caption.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* الكلام النهائي اللي بيظهر بعد نزول الخطاب */
+    #love-reveal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      transform: translateY(45px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+    }
+
+    #love-reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     .typewriter {
-      font-size: clamp(36px, 8.5vw, 78px);
+      font-size: clamp(38px, 8.8vw, 80px);
       font-weight: 900;
-      letter-spacing: 1px;
       background: linear-gradient(90deg, #fff 0%, #ffe4e6 45%, #fb7185 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -140,7 +254,6 @@
       color: rgba(255, 255, 255, 0.72);
     }
 
-    /* شريط تحكم خفيف في الأسفل */
     .hud {
       position: fixed;
       bottom: 18px;
@@ -165,7 +278,6 @@
       cursor: pointer;
       padding: 4px 10px;
       border-radius: 999px;
-      transition: background 0.2s ease;
     }
 
     .hud button:hover {
@@ -177,19 +289,31 @@
   <canvas id="fx-canvas"></canvas>
 
   <div id="splash-gate">
-    <div class="envelope-badge">💌</div>
     <h2>sira</h2>
-    <button id="enter-btn" type="button">افتح الرسالة وشغّل الصوت</button>
+    <button id="enter-btn" type="button">تشغيل الصوت والدخول</button>
   </div>
 
   <div id="scene">
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="افتح الخطاب">
+      <div class="envelope-back"></div>
+      <div class="letter-sheet">
+        <div class="mini-heart">💖</div>
+        <div class="mini-note">رسالة خاصة لـ سيرا</div>
+      </div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+    </div>
+    <div class="tap-caption" id="tap-caption">اضغطي عليه يا حبيب عيوني</div>
+  </div>
+
+  <div id="love-reveal">
     <div class="typewriter"><span id="typed-text"></span><span class="caret"></span></div>
-    <div class="subtitle">اضغط في أي مكان لإطلاق ألعاب نارية على شكل قلوب ✨</div>
+    <div class="subtitle">اضغطي في أي مكان لإطلاق قلوب نارية ✨</div>
   </div>
 
   <div class="hud" id="hud">
     <button id="toggle-audio" type="button">🔊 الصوت شغال</button>
-    <button id="replay-btn" type="button">↻ إعادة الكتابة</button>
+    <button id="replay-btn" type="button">↻ إعادة الخطاب</button>
   </div>
 
   <audio id="intro-audio" src="https://raw.githubusercontent.com/ziadata48-web/sira/main/.mp3" preload="auto" loop></audio>
@@ -200,6 +324,9 @@
     const gate = document.getElementById('splash-gate');
     const enterBtn = document.getElementById('enter-btn');
     const scene = document.getElementById('scene');
+    const envelope = document.getElementById('envelope');
+    const tapCaption = document.getElementById('tap-caption');
+    const loveReveal = document.getElementById('love-reveal');
     const typedEl = document.getElementById('typed-text');
     const hud = document.getElementById('hud');
     const toggleAudio = document.getElementById('toggle-audio');
@@ -208,7 +335,7 @@
 
     let w = canvas.width = window.innerWidth;
     let h = canvas.height = window.innerHeight;
-    let entered = false;
+    let letterOpened = false;
     let typeTimer = null;
 
     window.addEventListener('resize', () => {
@@ -216,7 +343,6 @@
       h = canvas.height = window.innerHeight;
     });
 
-    // نجوم الخلفية
     const stars = Array.from({ length: 90 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -225,7 +351,6 @@
       s: Math.random() * 0.02 + 0.005
     }));
 
-    // جسيمات ألعاب نارية على شكل قلوب
     const particles = [];
 
     function heartPoint(t, scale) {
@@ -234,7 +359,7 @@
       return { x: x * scale, y: y * scale };
     }
 
-    function launchHeartFirework(cx, cy, scale = 8) {
+    function launchHeartFirework(cx, cy, scale = 7) {
       const palette = ['#fb7185', '#f43f5e', '#fda4af', '#f472b6', '#ffffff'];
       const count = 42;
       for (let i = 0; i < count; i++) {
@@ -257,7 +382,6 @@
       ctx.fillStyle = 'rgba(5, 7, 17, 0.22)';
       ctx.fillRect(0, 0, w, h);
 
-      // رسم النجوم
       for (const st of stars) {
         st.a += st.s;
         const alpha = 0.35 + Math.sin(st.a) * 0.45;
@@ -267,7 +391,6 @@
         ctx.fill();
       }
 
-      // رسم ألعاب نارية القلوب
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
@@ -310,6 +433,23 @@
       }, 115);
     }
 
+    function openEnvelope() {
+      if (letterOpened) return;
+      letterOpened = true;
+      envelope.classList.add('opened');
+      tapCaption.classList.add('hide');
+
+      setTimeout(() => {
+        envelope.classList.add('drop-away');
+      }, 950);
+
+      setTimeout(() => {
+        scene.style.display = 'none';
+        loveReveal.classList.add('show');
+        typeMessage();
+      }, 1450);
+    }
+
     enterBtn.addEventListener('click', () => {
       audio.play().catch(() => {});
       gate.classList.add('hidden');
@@ -317,9 +457,12 @@
         gate.style.display = 'none';
         scene.classList.add('show');
         hud.style.display = 'flex';
-        entered = true;
-        typeMessage();
       }, 450);
+    });
+
+    envelope.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openEnvelope();
     });
 
     toggleAudio.addEventListener('click', (e) => {
@@ -335,11 +478,19 @@
 
     replayBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      typeMessage();
+      clearInterval(typeTimer);
+      typedEl.textContent = '';
+      loveReveal.classList.remove('show');
+      letterOpened = false;
+
+      scene.style.display = 'flex';
+      envelope.classList.remove('opened', 'drop-away');
+      tapCaption.classList.remove('hide');
+      requestAnimationFrame(() => scene.classList.add('show'));
     });
 
     window.addEventListener('pointerdown', (e) => {
-      if (!entered || e.target.closest('#hud')) return;
+      if (!letterOpened || e.target.closest('#hud')) return;
       launchHeartFirework(e.clientX, e.clientY, 5.5);
     });
   </script>
