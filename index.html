@@ -76,19 +76,19 @@
       box-shadow: 0 16px 40px rgba(225, 29, 72, 0.6);
     }
 
-    /* الجملة الترحيبية اللي بتنزل مع القطة */
+    /* الجملة الترحيبية اللي بتنزل ثم تختفي */
     #intro-banner {
       position: fixed;
-      top: 22px;
+      top: 28px;
       left: 50%;
-      transform: translate(-50%, -120px);
-      z-index: 30;
-      padding: 12px 26px;
+      transform: translate(-50%, -140px);
+      z-index: 40;
+      padding: 13px 28px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(254, 205, 211, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(254, 205, 211, 0.4);
       backdrop-filter: blur(10px);
-      font-size: clamp(14px, 3.8vw, 20px);
+      font-size: clamp(15px, 4vw, 22px);
       font-weight: 700;
       color: #ffe4e6;
       text-align: center;
@@ -96,6 +96,7 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       opacity: 0;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      pointer-events: none;
     }
 
     #intro-banner.show {
@@ -103,45 +104,30 @@
       opacity: 1;
     }
 
-    /* المشهد الرئيسي: الخطاب + قمر الأمنيات */
-    #main-stage {
+    /* الخطاب في المنتصف */
+    #envelope-wrap-outer {
       position: relative;
       z-index: 15;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: clamp(28px, 6vw, 72px);
-      padding: 24px;
-      width: 100%;
-      max-width: 900px;
-    }
-
-    .drop-item {
+      gap: 16px;
       opacity: 0;
       transform: translateY(-160px) scale(0.9);
-      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
       pointer-events: none;
     }
 
-    .drop-item.show {
+    #envelope-wrap-outer.show {
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
 
-    /* قسم الخطاب */
-    .envelope-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
     .envelope-wrap {
       position: relative;
-      width: min(280px, 76vw);
-      height: 185px;
+      width: min(290px, 78vw);
+      height: 190px;
       cursor: pointer;
       perspective: 900px;
       transition: transform 0.5s ease, opacity 0.5s ease;
@@ -165,7 +151,7 @@
       left: 7%;
       right: 7%;
       bottom: 10px;
-      height: 150px;
+      height: 155px;
       border-radius: 14px;
       background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
       color: #881337;
@@ -197,7 +183,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 108px;
+      height: 112px;
       background: linear-gradient(180deg, #fda4af 0%, #f43f5e 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
@@ -212,7 +198,7 @@
     }
 
     .envelope-wrap.opened .letter-sheet {
-      transform: translateY(145px) scale(1.05);
+      transform: translateY(150px) scale(1.05);
       z-index: 6;
     }
 
@@ -224,21 +210,32 @@
       transition: opacity 0.4s ease;
     }
 
-    /* قسم قمر الأمنيات */
-    .moon-section {
+    /* قمر الأمنيات ثابت دائماً في الزاوية العلوية اليسرى ولا يختفي */
+    #moon-widget {
+      position: fixed;
+      top: 0;
+      left: clamp(16px, 4vw, 48px);
+      z-index: 35;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
       cursor: pointer;
+      transform: translateY(-220px);
+      opacity: 0;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    #moon-widget.show {
+      transform: translateY(0);
+      opacity: 1;
     }
 
     .moon-hang {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: swayMoon 4s ease-in-out infinite alternate;
+      transform-origin: top center;
+      animation: swayMoon 4.2s ease-in-out infinite alternate;
     }
 
     @keyframes swayMoon {
@@ -248,42 +245,44 @@
 
     .moon-string {
       width: 2px;
-      height: 60px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(253, 224, 71, 0.8));
+      height: 55px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(253, 224, 71, 0.85));
       box-shadow: 0 0 10px rgba(253, 224, 71, 0.5);
     }
 
     .moon-icon {
-      font-size: 96px;
+      font-size: clamp(64px, 10vw, 86px);
       line-height: 1;
-      filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.55));
+      filter: drop-shadow(0 0 26px rgba(253, 224, 71, 0.6));
       transition: transform 0.25s ease;
     }
 
-    .moon-section:hover .moon-icon {
+    #moon-widget:hover .moon-icon {
       transform: scale(1.08);
     }
 
     .moon-label {
-      font-size: 15px;
+      margin-top: 6px;
+      font-size: 13px;
       font-weight: 700;
       color: #fef08a;
-      text-shadow: 0 0 12px rgba(253, 224, 71, 0.4);
+      text-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
     }
 
     #wish-bubble {
-      min-height: 44px;
-      max-width: 240px;
-      padding: 8px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(253, 224, 71, 0.35);
+      margin-top: 10px;
+      max-width: 220px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(253, 224, 71, 0.4);
       backdrop-filter: blur(8px);
-      font-size: 13.5px;
+      font-size: 13px;
       color: #fff;
       text-align: center;
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(-6px);
+      pointer-events: none;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -292,28 +291,32 @@
       transform: translateY(0);
     }
 
-    /* القطة البيضاء في الجنب (تفضل ثابتة) */
-    #cat-widget {
+    /* القطة البيضاء المرسومة (SVG) */
+    #cat-actor {
       position: fixed;
-      bottom: 24px;
-      right: 22px;
-      z-index: 40;
+      bottom: 22px;
+      right: -180px;
+      z-index: 45;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      transform: translateX(180px);
-      opacity: 0;
-      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      transition: right 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1.2s ease;
     }
 
-    #cat-widget.show {
-      transform: translateX(0);
-      opacity: 1;
+    /* مرحلة المشي لنص الشاشة */
+    #cat-actor.walk-center {
+      right: calc(50% - 62px);
+    }
+
+    /* مرحلة الرجوع والقعاد في الجنب */
+    #cat-actor.sit-side {
+      right: 22px;
+      transition: right 1.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #cat-bubble {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       padding: 8px 14px;
       border-radius: 16px 16px 4px 16px;
       background: #fff1f2;
@@ -333,27 +336,65 @@
       transform: translateY(0) scale(1);
     }
 
-    .cat-emoji-box {
-      font-size: 64px;
-      line-height: 1;
-      filter: drop-shadow(0 8px 18px rgba(255, 255, 255, 0.35));
-      animation: catBob 2.4s ease-in-out infinite;
-      transition: transform 0.2s ease;
+    .cat-svg {
+      width: 118px;
+      height: 118px;
+      filter: drop-shadow(0 8px 20px rgba(255, 255, 255, 0.25));
     }
 
-    #cat-widget:hover .cat-emoji-box {
-      transform: scale(1.12);
+    /* حركة الذيل */
+    .cat-tail {
+      transform-origin: 85px 86px;
+      animation: wagTail 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes wagTail {
+      from { transform: rotate(-10deg); }
+      to { transform: rotate(16deg); }
     }
 
-    @keyframes catBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    /* حركة المشي للرجلين والجسم */
+    #cat-actor.is-walking .cat-body-group {
+      animation: walkBounce 0.42s ease-in-out infinite alternate;
+    }
+    #cat-actor.is-walking .leg-left {
+      transform-origin: 46px 92px;
+      animation: stepLeft 0.42s ease-in-out infinite alternate;
+    }
+    #cat-actor.is-walking .leg-right {
+      transform-origin: 68px 92px;
+      animation: stepRight 0.42s ease-in-out infinite alternate;
+    }
+    @keyframes walkBounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+    @keyframes stepLeft {
+      from { transform: rotate(-14deg); }
+      to { transform: rotate(14deg); }
+    }
+    @keyframes stepRight {
+      from { transform: rotate(14deg); }
+      to { transform: rotate(-14deg); }
+    }
+
+    /* حركة اللعب بالإيد لما تضغط عليها */
+    #cat-actor.is-playing .cat-paw {
+      transform-origin: 40px 68px;
+      animation: wavePaw 0.35s ease-in-out 5 alternate;
+    }
+    @keyframes wavePaw {
+      0% { transform: rotate(0deg) translateY(0); }
+      100% { transform: rotate(-42deg) translateY(-10px); }
     }
 
     .cat-hint {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.7);
-      margin-top: 2px;
+      color: rgba(255, 255, 255, 0.72);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    #cat-actor.sit-side .cat-hint {
+      opacity: 1;
     }
 
     /* الكلام النهائي بعد فتح الخطاب */
@@ -370,7 +411,7 @@
       transform: translateY(40px) scale(0.94);
       pointer-events: none;
       transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 25;
+      z-index: 20;
     }
 
     #love-reveal.show {
@@ -379,7 +420,7 @@
     }
 
     .typewriter {
-      font-size: clamp(38px, 8.8vw, 80px);
+      font-size: clamp(38px, 8.8vw, 78px);
       font-weight: 900;
       background: linear-gradient(90deg, #fff 0%, #ffe4e6 45%, #fb7185 100%);
       -webkit-background-clip: text;
@@ -406,11 +447,10 @@
       color: rgba(255, 255, 255, 0.72);
     }
 
-    /* قلوب صغيرة بتطلع عند الضغط على القطة */
     .pop-heart {
       position: fixed;
       pointer-events: none;
-      z-index: 45;
+      z-index: 50;
       font-size: 20px;
       animation: popUp 1.1s ease-out forwards;
     }
@@ -420,12 +460,11 @@
       100% { opacity: 0; transform: translate(var(--dx, 0px), -85px) scale(1.25); }
     }
 
-    /* شريط التحكم السفلي */
     .hud {
       position: fixed;
       bottom: 18px;
       left: 18px;
-      z-index: 50;
+      z-index: 60;
       display: none;
       align-items: center;
       gap: 8px;
@@ -459,41 +498,75 @@
     <button id="enter-btn" type="button">تشغيل الصوت والدخول</button>
   </div>
 
-  <div id="intro-banner">الصفحة دي معمولة مخصوص عشان حبيب عيوني 💖</div>
+  <div id="intro-banner">الصفحة دي معمولة عشان حبيب عيوني 💖</div>
 
-  <div id="main-stage">
-    <div class="envelope-section drop-item" id="envelope-drop">
-      <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="افتح الخطاب">
-        <div class="envelope-back"></div>
-        <div class="letter-sheet">
-          <div style="font-size:26px;">💖</div>
-          <div style="font-size:14px;font-weight:700;">رسالة خاصة لـ سيرا</div>
-        </div>
-        <div class="envelope-front"></div>
-        <div class="envelope-flap"></div>
-      </div>
-      <div class="tap-caption" id="tap-caption">اضغطي عليه يا حبيب عيوني</div>
+  <!-- قمر الأمنيات ثابت ولا يختفي -->
+  <div id="moon-widget" role="button" tabindex="0" aria-label="قمر الأمنيات">
+    <div class="moon-hang">
+      <div class="moon-string"></div>
+      <div class="moon-icon">🌙</div>
     </div>
-
-    <div class="moon-section drop-item" id="moon-drop" role="button" tabindex="0" aria-label="قمر الأمنيات">
-      <div class="moon-hang">
-        <div class="moon-string"></div>
-        <div class="moon-icon">🌙</div>
-      </div>
-      <div class="moon-label">قمر الأمنيات ✨</div>
-      <div id="wish-bubble"></div>
-    </div>
+    <div class="moon-label">قمر الأمنيات ✨</div>
+    <div id="wish-bubble"></div>
   </div>
 
+  <!-- الخطاب -->
+  <div id="envelope-wrap-outer">
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="افتح الخطاب">
+      <div class="envelope-back"></div>
+      <div class="letter-sheet">
+        <div style="font-size:26px;">💖</div>
+        <div style="font-size:14px;font-weight:700;">رسالة خاصة لـ سيرا</div>
+      </div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+    </div>
+    <div class="tap-caption" id="tap-caption">اضغطي عليه يا حبيب عيوني</div>
+  </div>
+
+  <!-- الكلام النهائي بعد فتح الخطاب -->
   <div id="love-reveal">
     <div class="typewriter"><span id="typed-text"></span><span class="caret"></span></div>
     <div class="subtitle">اضغطي في أي مكان لإطلاق قلوب نارية ✨</div>
   </div>
 
-  <!-- القطة البيضاء ثابتة في الجنب -->
-  <div id="cat-widget" role="button" tabindex="0" aria-label="القطة البيضاء">
+  <!-- القطة البيضاء المرسومة (SVG) -->
+  <div id="cat-actor" role="button" tabindex="0" aria-label="القطة البيضاء">
     <div id="cat-bubble">بحبك وبموت فيكي ❤️</div>
-    <div class="cat-emoji-box">🐈‍⬛</div>
+    <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- الذيل -->
+      <path class="cat-tail" d="M84 86 Q108 78 104 56 Q102 48 96 52" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+      <g class="cat-body-group">
+        <!-- الرجلين -->
+        <ellipse class="leg-left" cx="46" cy="96" rx="8" ry="12" fill="#f8fafc"/>
+        <ellipse class="leg-right" cx="70" cy="96" rx="8" ry="12" fill="#f8fafc"/>
+        <!-- الجسم -->
+        <ellipse cx="60" cy="78" rx="28" ry="22" fill="#ffffff"/>
+        <!-- الإيد اللي بتلعب وتلوّح -->
+        <g class="cat-paw">
+          <ellipse cx="36" cy="74" rx="9" ry="7" fill="#ffffff" stroke="#ffe4e6" stroke-width="1"/>
+          <circle cx="32" cy="74" r="2.2" fill="#fda4af"/>
+        </g>
+        <!-- الرأس -->
+        <circle cx="54" cy="48" r="22" fill="#ffffff"/>
+        <!-- الأذنين -->
+        <polygon points="36,36 33,18 49,29" fill="#ffffff"/>
+        <polygon points="37,33 36,22 46,30" fill="#fda4af"/>
+        <polygon points="62,29 73,17 72,38" fill="#ffffff"/>
+        <polygon points="64,30 71,22 70,35" fill="#fda4af"/>
+        <!-- العيون -->
+        <circle cx="46" cy="47" r="3.4" fill="#1e293b"/>
+        <circle cx="47.2" cy="45.8" r="1.1" fill="#ffffff"/>
+        <circle cx="62" cy="47" r="3.4" fill="#1e293b"/>
+        <circle cx="63.2" cy="45.8" r="1.1" fill="#ffffff"/>
+        <!-- الخدود -->
+        <ellipse cx="40" cy="54" rx="4" ry="2.2" fill="#fecdd3" opacity="0.85"/>
+        <ellipse cx="68" cy="54" rx="4" ry="2.2" fill="#fecdd3" opacity="0.85"/>
+        <!-- الأنف والفم -->
+        <polygon points="54,51 51,54 57,54" fill="#fb7185"/>
+        <path d="M51 56 Q54 59 57 56" fill="none" stroke="#9f1239" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </svg>
     <div class="cat-hint">اضغطي عليا</div>
   </div>
 
@@ -510,23 +583,19 @@
     const gate = document.getElementById('splash-gate');
     const enterBtn = document.getElementById('enter-btn');
     const introBanner = document.getElementById('intro-banner');
-    const envelopeDrop = document.getElementById('envelope-drop');
-    const moonDrop = document.getElementById('moon-drop');
+    const moonWidget = document.getElementById('moon-widget');
+    const wishBubble = document.getElementById('wish-bubble');
+    const envelopeOuter = document.getElementById('envelope-wrap-outer');
     const envelope = document.getElementById('envelope');
     const tapCaption = document.getElementById('tap-caption');
-    const wishBubble = document.getElementById('wish-bubble');
     const loveReveal = document.getElementById('love-reveal');
     const typedEl = document.getElementById('typed-text');
-    const catWidget = document.getElementById('cat-widget');
+    const catActor = document.getElementById('cat-actor');
     const catBubble = document.getElementById('cat-bubble');
     const hud = document.getElementById('hud');
     const toggleAudio = document.getElementById('toggle-audio');
     const replayBtn = document.getElementById('replay-btn');
     const audio = document.getElementById('intro-audio');
-
-    // تغيير إيموجي القطة إلى قطة بيضاء/لطيفة باستخدام فلتر إضاءة أبيض نقي
-    document.querySelector('.cat-emoji-box').textContent = '🐱';
-    document.querySelector('.cat-emoji-box').style.filter = 'brightness(1.2) saturate(0.15) drop-shadow(0 0 16px rgba(255,255,255,0.65))';
 
     const wishes = [
       'ربنا يخليكي ليا وميحرمنيش من ضحكتك أبدًا',
@@ -540,6 +609,7 @@
     let letterOpened = false;
     let typeTimer = null;
     let catTimer = null;
+    let playTimer = null;
 
     let w = canvas.width = window.innerWidth;
     let h = canvas.height = window.innerHeight;
@@ -635,20 +705,28 @@
       }, 115);
     }
 
-    function startIntroSequence() {
-      // 1. دخول القطة البيضاء ونزول الجملة الترحيبية
-      catWidget.classList.add('show');
-      setTimeout(() => {
-        introBanner.classList.add('show');
-      }, 450);
+    function runSequence() {
+      // 1. القطة تمشي من بره الشاشة لحد النص
+      catActor.classList.add('is-walking', 'walk-center');
 
-      // 2. بعد ثانية ونصف ينزل القمر والخطاب وتفضل القطة ثابتة
       setTimeout(() => {
-        moonDrop.classList.add('show');
-      }, 1650);
+        catActor.classList.remove('is-walking');
+        // 2. تنزل الجملة الترحيبية
+        introBanner.classList.add('show');
+      }, 2200);
+
+      // 3. الجملة تختفي وبعدها القطة ترجع تقعد في الجنب وينزل القمر والخطاب
       setTimeout(() => {
-        envelopeDrop.classList.add('show');
-      }, 1950);
+        introBanner.classList.remove('show');
+        catActor.classList.remove('walk-center');
+        catActor.classList.add('is-walking', 'sit-side');
+      }, 5000);
+
+      setTimeout(() => {
+        catActor.classList.remove('is-walking');
+        moonWidget.classList.add('show');
+        envelopeOuter.classList.add('show');
+      }, 6600);
     }
 
     enterBtn.addEventListener('click', () => {
@@ -657,41 +735,50 @@
       setTimeout(() => {
         gate.style.display = 'none';
         hud.style.display = 'flex';
-        startIntroSequence();
+        runSequence();
       }, 450);
     });
 
-    // الضغط على القطة البيضاء
-    catWidget.addEventListener('click', (e) => {
+    // الضغط على القطة: تلعب بإيدها وتطلع كلمة "بحبك وبموت فيكي"
+    catActor.addEventListener('click', (e) => {
       e.stopPropagation();
+      catActor.classList.remove('is-playing');
+      void catActor.offsetWidth;
+      catActor.classList.add('is-playing');
+
+      clearTimeout(playTimer);
+      playTimer = setTimeout(() => {
+        catActor.classList.remove('is-playing');
+      }, 1800);
+
       catBubble.classList.add('show');
       clearTimeout(catTimer);
       catTimer = setTimeout(() => {
         catBubble.classList.remove('show');
       }, 2800);
 
-      const rect = catWidget.getBoundingClientRect();
+      const rect = catActor.getBoundingClientRect();
       for (let i = 0; i < 6; i++) {
         const hEl = document.createElement('div');
         hEl.className = 'pop-heart';
         hEl.textContent = ['❤️', '💖', '💕'][i % 3];
         hEl.style.left = (rect.left + rect.width / 2) + 'px';
-        hEl.style.top = (rect.top + 24) + 'px';
+        hEl.style.top = (rect.top + 35) + 'px';
         hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
         document.body.appendChild(hEl);
         setTimeout(() => hEl.remove(), 1100);
       }
     });
 
-    // الضغط على قمر الأمنيات
-    moonDrop.addEventListener('click', (e) => {
+    // الضغط على قمر الأمنيات (بيفضل موجود دائماً)
+    moonWidget.addEventListener('click', (e) => {
       e.stopPropagation();
       wishBubble.textContent = wishes[wishIdx];
       wishBubble.classList.add('show');
       wishIdx = (wishIdx + 1) % wishes.length;
     });
 
-    // الضغط على الخطاب
+    // الضغط على الخطاب (القمر والقطة يفضلوا موجودين)
     envelope.addEventListener('click', (e) => {
       e.stopPropagation();
       if (letterOpened) return;
@@ -700,10 +787,8 @@
       tapCaption.style.opacity = '0';
 
       setTimeout(() => {
-        envelopeDrop.style.opacity = '0';
-        moonDrop.style.opacity = '0';
-        envelopeDrop.style.pointerEvents = 'none';
-        moonDrop.style.pointerEvents = 'none';
+        envelopeOuter.style.opacity = '0';
+        envelopeOuter.style.pointerEvents = 'none';
       }, 1050);
 
       setTimeout(() => {
@@ -732,15 +817,12 @@
 
       envelope.classList.remove('opened');
       tapCaption.style.opacity = '1';
-      envelopeDrop.style.opacity = '1';
-      moonDrop.style.opacity = '1';
-      envelopeDrop.style.pointerEvents = 'auto';
-      moonDrop.style.pointerEvents = 'auto';
-      wishBubble.classList.remove('show');
+      envelopeOuter.style.opacity = '1';
+      envelopeOuter.style.pointerEvents = 'auto';
     });
 
     window.addEventListener('pointerdown', (e) => {
-      if (!letterOpened || e.target.closest('#hud') || e.target.closest('#cat-widget')) return;
+      if (!letterOpened || e.target.closest('#hud') || e.target.closest('#cat-actor') || e.target.closest('#moon-widget')) return;
       launchHeartFirework(e.clientX, e.clientY, 5.5);
     });
   </script>
