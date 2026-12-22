@@ -11,7 +11,10 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 25% 20%, #2a1746 0%, #161b38 45%, #0c1021 100%);
+      background:
+        radial-gradient(circle at 72% 24%, rgba(168, 85, 247, 0.22), transparent 45%),
+        radial-gradient(circle at 22% 18%, rgba(253, 224, 71, 0.12), transparent 38%),
+        linear-gradient(180deg, #161833 0%, #1d183b 48%, #15122b 100%);
       color: #fff;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow: hidden;
@@ -36,19 +39,19 @@
       align-items: center;
       justify-content: center;
       gap: 18px;
-      background: radial-gradient(circle at center, rgba(44, 24, 72, 0.96), rgba(12, 16, 33, 0.98));
+      background: radial-gradient(circle at center, rgba(42, 31, 74, 0.97), rgba(16, 15, 36, 0.99));
       transition: opacity 0.4s ease;
     }
     #splash-gate.hidden { opacity: 0; pointer-events: none; }
     #splash-gate h2 {
       margin: 0;
-      font-size: 42px;
+      font-size: 44px;
       color: #ffe4e6;
       letter-spacing: 2px;
-      text-shadow: 0 0 24px rgba(251, 113, 133, 0.55);
+      text-shadow: 0 0 26px rgba(251, 113, 133, 0.55);
     }
     #enter-btn {
-      padding: 14px 36px;
+      padding: 14px 38px;
       font-size: 17px;
       font-weight: 700;
       border: 0;
@@ -56,44 +59,46 @@
       color: #fff;
       cursor: pointer;
       touch-action: manipulation;
-      background: linear-gradient(135deg, #fb7185, #e11d48);
-      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.45);
+      background: linear-gradient(135deg, #fb7185, #be123c);
+      box-shadow: 0 12px 32px rgba(190, 18, 60, 0.45);
     }
 
     #intro-banner {
       position: fixed;
-      top: 22px;
+      top: 20px;
       left: 50%;
       transform: translate(-50%, -140px);
       z-index: 40;
-      padding: 11px 24px;
+      padding: 10px 22px;
       max-width: 92vw;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(254, 205, 211, 0.45);
+      background: rgba(24, 22, 46, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(10px);
-      font-size: clamp(13px, 3.6vw, 20px);
+      font-size: clamp(13px, 3.5vw, 18px);
       font-weight: 700;
-      color: #ffe4e6;
+      color: #f8fafc;
       text-align: center;
       opacity: 0;
       transition: transform 0.85s ease, opacity 0.85s ease;
       pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     #intro-banner.show { transform: translate(-50%, 0); opacity: 1; }
 
+    /* قمر الأمنيات الواقعي المتدلي */
     #moon-widget {
       position: fixed;
       top: 0;
-      left: 20px;
+      left: clamp(14px, 6vw, 68px);
       z-index: 35;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      transform: translateY(-220px);
+      transform: translateY(-250px);
       opacity: 0;
-      transition: transform 0.9s ease, opacity 0.8s ease;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
     }
     #moon-widget.show { transform: translateY(0); opacity: 1; }
     .moon-hang {
@@ -101,25 +106,50 @@
       flex-direction: column;
       align-items: center;
       transform-origin: top center;
-      animation: swayMoon 4.2s ease-in-out infinite alternate;
+      animation: swayMoon 4.8s ease-in-out infinite alternate;
     }
     @keyframes swayMoon {
-      from { transform: rotate(-4deg); }
-      to { transform: rotate(4deg); }
+      from { transform: rotate(-3deg); }
+      to { transform: rotate(3deg); }
     }
     .moon-string {
       width: 2px;
-      height: 44px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(253,224,71,0.85));
+      height: 78px;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(254, 240, 138, 0.95) 0 5px,
+        rgba(255, 255, 255, 0.25) 5px 10px
+      );
+      position: relative;
     }
-    .moon-icon { font-size: 64px; line-height: 1; filter: drop-shadow(0 0 22px rgba(253,224,71,0.55)); }
-    .moon-label { font-size: 12.5px; font-weight: 700; color: #fef08a; margin-top: 4px; }
+    .moon-string::after {
+      content: "✦";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: #fef08a;
+      text-shadow: 0 0 10px #fde047;
+    }
+    .moon-svg {
+      width: clamp(92px, 22vw, 128px);
+      height: auto;
+      filter: drop-shadow(0 0 26px rgba(254, 240, 138, 0.45));
+    }
+    .moon-label {
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fef9c3;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
     #wish-bubble {
       margin-top: 8px;
-      max-width: 210px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: rgba(20, 18, 42, 0.88);
+      max-width: 220px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: rgba(20, 18, 42, 0.9);
       border: 1px solid rgba(253, 224, 71, 0.45);
       font-size: 12.5px;
       text-align: center;
@@ -129,6 +159,7 @@
     }
     #wish-bubble.show { opacity: 1; }
 
+    /* الظرف بفيونكة ذهبية */
     #envelope-wrap-outer {
       position: fixed;
       inset: 0;
@@ -138,36 +169,33 @@
       justify-content: center;
       gap: 14px;
       z-index: 15;
+      transform: translateY(88px);
       opacity: 0;
-      transform: translateY(-30px) scale(0.94);
       transition: transform 0.9s ease, opacity 0.8s ease;
       pointer-events: none;
     }
-    #envelope-wrap-outer.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
+    #envelope-wrap-outer.show { opacity: 1; pointer-events: auto; }
     .envelope-wrap {
       position: relative;
-      width: min(275px, 76vw);
-      height: 178px;
+      width: min(290px, 76vw);
+      height: 186px;
       cursor: pointer;
       perspective: 900px;
+      filter: drop-shadow(0 20px 38px rgba(0, 0, 0, 0.48));
     }
     .envelope-back {
       position: absolute;
       inset: 0;
       border-radius: 18px;
-      background: linear-gradient(145deg, #9f1239, #881337);
-      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.35);
+      background: linear-gradient(150deg, #9f1239 0%, #6b0f2b 100%);
+      border: 1px solid rgba(253, 164, 175, 0.25);
     }
     .letter-sheet {
       position: absolute;
       left: 7%; right: 7%; bottom: 10px;
-      height: 144px;
+      height: 150px;
       border-radius: 12px;
-      background: #fff1f2;
+      background: linear-gradient(180deg, #fff1f2, #ffe4e6);
       color: #881337;
       display: flex;
       flex-direction: column;
@@ -180,25 +208,40 @@
       position: absolute;
       inset: 0;
       border-radius: 18px;
-      background: linear-gradient(160deg, #fb7185, #e11d48);
-      clip-path: polygon(0 32%, 50% 68%, 100% 32%, 100% 100%, 0 100%);
+      background: linear-gradient(160deg, #be123c 0%, #881337 100%);
+      clip-path: polygon(0 30%, 50% 69%, 100% 30%, 100% 100%, 0 100%);
       z-index: 3;
       pointer-events: none;
     }
     .envelope-flap {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 106px;
-      background: linear-gradient(180deg, #fda4af, #f43f5e);
+      height: 112px;
+      background: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.55s ease;
       z-index: 4;
       pointer-events: none;
     }
+    .ribbon-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    }
     .envelope-wrap.opened .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-    .envelope-wrap.opened .letter-sheet { transform: translateY(138px) scale(1.04); z-index: 6; }
-    .tap-caption { font-size: 16px; font-weight: 700; color: #ffe4e6; text-shadow: 0 2px 14px rgba(0,0,0,0.45); }
+    .envelope-wrap.opened .ribbon-svg { opacity: 0; transition: opacity 0.35s ease; }
+    .envelope-wrap.opened .letter-sheet { transform: translateY(144px) scale(1.04); z-index: 6; }
+    .tap-caption {
+      font-size: clamp(16px, 4vw, 21px);
+      font-weight: 700;
+      color: #f8fafc;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
+    }
 
     #love-reveal {
       position: fixed;
@@ -218,13 +261,14 @@
       font-size: clamp(36px, 8.5vw, 74px);
       font-weight: 900;
       color: #fff1f2;
-      text-shadow: 0 0 26px rgba(251, 113, 133, 0.75);
+      text-shadow: 0 0 28px rgba(251, 113, 133, 0.8);
     }
 
+    /* القطة البيضاء الواقعية في الزاوية */
     #cat-actor {
       position: fixed;
-      bottom: 22px;
-      right: -170px;
+      bottom: 72px;
+      right: -210px;
       z-index: 45;
       display: flex;
       flex-direction: column;
@@ -232,14 +276,15 @@
       cursor: pointer;
       transition: right 2s ease;
     }
-    #cat-actor.walk-center { right: calc(50% - 66px); }
-    #cat-actor.sit-side { right: 18px; transition: right 1.5s ease; }
+    #cat-actor.walk-center { right: calc(50% - 82px); }
+    #cat-actor.sit-side { right: 10px; transition: right 1.5s ease; }
     #cat-bubble {
       margin-bottom: 6px;
-      padding: 7px 14px;
-      border-radius: 16px 16px 4px 16px;
-      background: #fff1f2;
-      color: #9f1239;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(34, 24, 42, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff1f2;
       font-size: 13.5px;
       font-weight: 800;
       white-space: nowrap;
@@ -247,34 +292,32 @@
       transform: translateY(8px);
       transition: opacity 0.3s ease, transform 0.3s ease;
       pointer-events: none;
-      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
     }
     #cat-bubble.show { opacity: 1; transform: translateY(0); }
     .cat-svg {
-      width: 132px;
-      height: 132px;
-      filter: drop-shadow(0 10px 24px rgba(255, 241, 242, 0.35));
+      width: clamp(134px, 34vw, 174px);
+      height: auto;
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.52));
     }
-    .cat-tail { transform-origin: 92px 86px; animation: wagTail 2s ease-in-out infinite alternate; }
-    @keyframes wagTail { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
-    .cat-ear-l { transform-origin: 42px 34px; animation: earTwitch 4.5s ease-in-out infinite; }
-    @keyframes earTwitch { 0%, 92%, 100% { transform: rotate(0deg); } 96% { transform: rotate(-7deg); } }
-    #cat-actor.is-playing .cat-paw { transform-origin: 44px 72px; animation: wavePaw 0.32s ease-in-out 6 alternate; }
-    @keyframes wavePaw { from { transform: rotate(0deg); } to { transform: rotate(-48deg) translateY(-12px); } }
+    .cat-tail { transform-origin: 122px 128px; animation: wagTail 2.4s ease-in-out infinite alternate; }
+    @keyframes wagTail { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+    #cat-actor.is-playing .cat-paw { transform-origin: 76px 116px; animation: wavePaw 0.32s ease-in-out 6 alternate; }
+    @keyframes wavePaw { from { transform: rotate(0deg); } to { transform: rotate(-28deg) translateY(-8px); } }
 
     .pop-heart {
       position: fixed;
       pointer-events: none;
       z-index: 50;
-      font-size: 20px;
-      animation: popUp 1.1s ease-out forwards;
+      font-size: 19px;
+      animation: popUp 1.15s ease-out forwards;
     }
     @keyframes popUp {
       0% { opacity: 1; transform: translate(0, 0) scale(0.75); }
       100% { opacity: 0; transform: translate(var(--dx, 0px), -85px) scale(1.25); }
     }
 
-    /* قلب زجاجي مضيء وجواه كلمة "بحبك" عند الضغط في أي مكان */
+    /* انفجار قلب النجوم/الزجاجي الناعم مع كلمة بحبك */
     .blast-heart-wrap {
       position: fixed;
       pointer-events: none;
@@ -311,26 +354,28 @@
       100% { opacity: 0; transform: translate(-50%, -78%) scale(1.42); }
     }
 
+    /* أزرار التحكم السفلية بنفس شكل الصورة */
     .hud {
       position: fixed;
-      bottom: 22px;
-      left: 16px;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 60;
       display: none;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(20, 18, 42, 0.82);
-      border: 1px solid rgba(255,255,255,0.18);
-      backdrop-filter: blur(10px);
+      gap: 10px;
+      padding: 6px;
     }
     .hud button {
-      background: transparent;
-      border: 0;
-      color: #fff;
-      font-size: 12.5px;
+      background: rgba(24, 22, 44, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 10px 22px;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
   </style>
 </head>
@@ -347,7 +392,27 @@
   <div id="moon-widget">
     <div class="moon-hang">
       <div class="moon-string"></div>
-      <div class="moon-icon">🌙</div>
+      <svg class="moon-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moonTex" cx="35%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#fefce8"/>
+            <stop offset="55%" stop-color="#e7dec8"/>
+            <stop offset="100%" stop-color="#a89f8b"/>
+          </radialGradient>
+          <mask id="crescentMask">
+            <rect width="140" height="140" fill="#000"/>
+            <circle cx="64" cy="68" r="50" fill="#fff"/>
+            <circle cx="96" cy="54" r="44" fill="#000"/>
+          </mask>
+        </defs>
+        <g mask="url(#crescentMask)">
+          <circle cx="64" cy="68" r="50" fill="url(#moonTex)"/>
+          <circle cx="36" cy="48" r="8" fill="#8f8570" opacity="0.28"/>
+          <circle cx="48" cy="86" r="12" fill="#8f8570" opacity="0.22"/>
+          <circle cx="28" cy="76" r="6" fill="#7c7361" opacity="0.3"/>
+          <circle cx="62" cy="34" r="7" fill="#fffbeb" opacity="0.35"/>
+        </g>
+      </svg>
     </div>
     <div class="moon-label">قمر الأمنيات ✨</div>
     <div id="wish-bubble"></div>
@@ -362,6 +427,20 @@
       </div>
       <div class="envelope-front"></div>
       <div class="envelope-flap"></div>
+      <svg class="ribbon-svg" viewBox="0 0 290 186" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldRib" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#eab308"/>
+            <stop offset="100%" stop-color="#a16207"/>
+          </linearGradient>
+        </defs>
+        <path d="M145 104 L106 144 L122 146 L124 162 L145 118 Z" fill="url(#goldRib)"/>
+        <path d="M145 104 L184 144 L168 146 L166 162 L145 118 Z" fill="url(#goldRib)"/>
+        <path d="M145 102 C112 72, 86 92, 108 114 C122 126, 138 115, 145 102 Z" fill="url(#goldRib)"/>
+        <path d="M145 102 C178 72, 204 92, 182 114 C168 126, 152 115, 145 102 Z" fill="url(#goldRib)"/>
+        <circle cx="145" cy="103" r="10" fill="#fde047" stroke="#92400e" stroke-width="2"/>
+      </svg>
     </div>
     <div class="tap-caption" id="tap-caption">اضغطي عليه يا حبيب عيوني</div>
   </div>
@@ -372,49 +451,45 @@
 
   <div id="cat-actor">
     <div id="cat-bubble">بحبك وبموت فيكي ❤️</div>
-    <svg class="cat-svg" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+    <svg class="cat-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="furGrad" cx="40%" cy="30%" r="70%">
+        <radialGradient id="furBody" cx="38%" cy="28%" r="72%">
           <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="75%" stop-color="#fff1f2"/>
-          <stop offset="100%" stop-color="#fecdd3"/>
+          <stop offset="68%" stop-color="#f8fafc"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </radialGradient>
+        <radialGradient id="furHead" cx="42%" cy="25%" r="72%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="75%" stop-color="#f1f5f9"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
         </radialGradient>
       </defs>
-      <path class="cat-tail" d="M90 92 Q118 82 114 55 Q111 45 103 50" fill="none" stroke="url(#furGrad)" stroke-width="9" stroke-linecap="round"/>
-      <ellipse cx="66" cy="86" rx="31" ry="24" fill="url(#furGrad)"/>
-      <ellipse cx="50" cy="106" rx="9" ry="11" fill="#fff1f2"/>
-      <ellipse cx="76" cy="106" rx="9" ry="11" fill="#fff1f2"/>
-      <path d="M44 68 Q62 76 78 68" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="61" cy="73" r="4" fill="#fde047"/>
+      <path class="cat-tail" d="M120 138 Q154 134 152 104 Q150 86 136 90" fill="none" stroke="url(#furBody)" stroke-width="16" stroke-linecap="round"/>
+      <ellipse cx="98" cy="134" rx="44" ry="36" fill="url(#furBody)"/>
+      <ellipse cx="76" cy="158" rx="16" ry="11" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <ellipse cx="114" cy="158" rx="16" ry="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
       <g class="cat-paw">
-        <ellipse cx="42" cy="80" rx="10" ry="7.5" fill="#ffffff" stroke="#fda4af" stroke-width="1"/>
-        <circle cx="37" cy="80" r="2.2" fill="#fb7185"/>
+        <ellipse cx="82" cy="132" rx="13" ry="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <ellipse cx="106" cy="132" rx="13" ry="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
       </g>
-      <circle cx="60" cy="52" r="24" fill="url(#furGrad)"/>
-      <g class="cat-ear-l">
-        <polygon points="40,39 36,16 54,30" fill="#ffffff"/>
-        <polygon points="41,36 39,21 51,31" fill="#fda4af"/>
-      </g>
-      <polygon points="69,30 84,15 82,40" fill="#ffffff"/>
-      <polygon points="71,31 81,21 79,37" fill="#fda4af"/>
-      <ellipse cx="51" cy="51" rx="4.2" ry="5" fill="#1e1b4b"/>
-      <circle cx="52.6" cy="49" r="1.6" fill="#ffffff"/>
-      <ellipse cx="69" cy="51" rx="4.2" ry="5" fill="#1e1b4b"/>
-      <circle cx="70.6" cy="49" r="1.6" fill="#ffffff"/>
-      <ellipse cx="44" cy="59" rx="5" ry="2.8" fill="#fda4af" opacity="0.65"/>
-      <ellipse cx="76" cy="59" rx="5" ry="2.8" fill="#fda4af" opacity="0.65"/>
-      <polygon points="60,55 56.5,59 63.5,59" fill="#fb7185"/>
-      <path d="M56 61.5 Q60 65 64 61.5" fill="none" stroke="#9f1239" stroke-width="1.6" stroke-linecap="round"/>
-      <line x1="34" y1="55" x2="45" y2="57" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
-      <line x1="34" y1="61" x2="45" y2="60" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
-      <line x1="75" y1="57" x2="86" y2="55" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
-      <line x1="75" y1="60" x2="86" y2="61" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
+      <polygon points="56,74 44,32 82,58" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <polygon points="58,69 51,42 75,58" fill="#fbcfe8"/>
+      <polygon points="108,58 144,32 132,74" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <polygon points="112,58 136,42 129,69" fill="#fbcfe8"/>
+      <ellipse cx="92" cy="84" rx="42" ry="35" fill="url(#furHead)"/>
+      <ellipse cx="76" cy="81" rx="7.5" ry="9" fill="#1e293b"/>
+      <circle cx="78.5" cy="77.5" r="2.8" fill="#ffffff"/>
+      <ellipse cx="108" cy="81" rx="7.5" ry="9" fill="#1e293b"/>
+      <circle cx="110.5" cy="77.5" r="2.8" fill="#ffffff"/>
+      <polygon points="92,89 87,95 97,95" fill="#fda4af"/>
+      <path d="M84 99 Q92 105 92 95 Q92 105 100 99" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M48 92 L72 95 M46 101 L72 100 M112 95 L136 92 M112 100 L138 101" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
     </svg>
   </div>
 
   <div class="hud" id="hud">
-    <button id="toggle-audio" type="button">🔊 الصوت</button>
     <button id="replay-btn" type="button">↻ إعادة</button>
+    <button id="toggle-audio" type="button">🔊 الصوت شغال</button>
   </div>
 
   <audio id="intro-audio" src="https://raw.githubusercontent.com/ziadata48-web/sira/main/.mp3" preload="none" loop></audio>
@@ -451,6 +526,7 @@
       ];
 
       var stars = [];
+      var constellationNodes = [];
       var heartGrains = [];
       var goldPhraseGrains = [];
       var goldShower = [];
@@ -467,39 +543,56 @@
 
       function buildStars() {
         stars = [];
-        for (var i = 0; i < 85; i++) {
+        for (var i = 0; i < 110; i++) {
           stars.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: Math.random() * 1.6 + 0.4,
-            p: Math.random() * Math.PI * 2
+            r: Math.random() * 1.8 + 0.35,
+            p: Math.random() * Math.PI * 2,
+            sparkle: Math.random() < 0.16
           });
         }
       }
 
+      // كوكبة نجوم على شكل قلب شبه الصورة
+      function buildConstellation() {
+        var cx = w * 0.56;
+        var cy = h * 0.31;
+        var s = Math.min(w, h) * 0.155;
+        var pts = [
+          [0, -0.52], [-0.45, -0.98], [-0.98, -0.68], [-1.05, -0.14],
+          [-0.65, 0.42], [0, 0.98], [0.65, 0.42], [1.05, -0.14],
+          [0.98, -0.68], [0.45, -0.98], [-0.28, -0.18], [0.32, -0.22],
+          [0, 0.25]
+        ];
+        constellationNodes = pts.map(function (p) {
+          return { x: cx + p[0] * s, y: cy + p[1] * s };
+        });
+      }
+
       function buildHeartGrains() {
-        var cx = w * 0.5;
-        var cy = h * 0.48;
-        var scale = Math.min(w, h) * 0.25;
-        var colors = ['#ffe4e6', '#fda4af', '#fb7185', '#f472b6', '#fce7f3'];
+        var cx = w * 0.56;
+        var cy = h * 0.33;
+        var scale = Math.min(w, h) * 0.145;
+        var colors = ['#fbcfe8', '#f5d0fe', '#fef08a', '#fda4af'];
         var list = [];
-        var count = 580;
+        var count = 280;
         var tries = 0;
-        while (list.length < count && tries < 12000) {
+        while (list.length < count && tries < 8000) {
           tries++;
           var nx = Math.random() * 2.4 - 1.2;
           var ny = -(Math.random() * 2.2 - 1.0);
           if (!isInsideHeart(nx, ny)) continue;
           list.push({
-            x: cx + (Math.random() - 0.5) * w * 0.7,
-            y: -25 - Math.random() * h * 0.45,
+            x: cx + (Math.random() - 0.5) * w * 0.5,
+            y: -25 - Math.random() * h * 0.35,
             tx: cx + nx * scale,
             ty: cy + ny * scale,
-            delay: Math.random() * 1.8,
-            speed: 0.018 + Math.random() * 0.022,
-            size: 1.4 + Math.random() * 2.2,
+            delay: Math.random() * 1.6,
+            speed: 0.018 + Math.random() * 0.02,
+            size: 1.1 + Math.random() * 1.5,
             color: colors[Math.floor(Math.random() * colors.length)],
-            alpha: 0.24 + Math.random() * 0.24
+            alpha: 0.22 + Math.random() * 0.22
           });
         }
         heartGrains = list;
@@ -561,7 +654,7 @@
       }
 
       function spawnBlastSparks(cx, cy) {
-        var colors = ['#fef08a', '#fb7185', '#f43f5e', '#fde047', '#fff1f2'];
+        var colors = ['#fef08a', '#fbcfe8', '#f5d0fe', '#fde047', '#ffffff'];
         for (var i = 0; i < 40; i++) {
           var ang = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.2;
           var spd = 3 + Math.random() * 5.6;
@@ -577,11 +670,27 @@
         }
       }
 
+      function drawSparkle(x, y, r, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = color;
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 2.1);
+        ctx.quadraticCurveTo(0, 0, r * 2.1, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r * 2.1);
+        ctx.quadraticCurveTo(0, 0, -r * 2.1, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r * 2.1);
+        ctx.fill();
+        ctx.restore();
+      }
+
       function drawGoldRose(cx, cy, progress) {
         if (progress <= 0) return;
         var p = Math.min(1, progress);
         var y = cy - (1 - p) * 200;
-        var scale = Math.min(w, h) * 0.0024 * (0.45 + p * 0.55);
+        var scale = Math.min(w, h) * 0.0022 * (0.45 + p * 0.55);
 
         ctx.save();
         ctx.translate(cx, y);
@@ -627,6 +736,7 @@
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
         buildStars();
+        buildConstellation();
         buildHeartGrains();
         buildGoldPhraseGrains();
       }
@@ -639,11 +749,15 @@
 
         for (var i = 0; i < stars.length; i++) {
           var s = stars[i];
-          var a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(elapsed * 2 + s.p));
-          ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
+          var a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(elapsed * 2.2 + s.p));
+          if (s.sparkle && a > 0.65) {
+            drawSparkle(s.x, s.y, s.r * 1.4, 'rgba(254, 249, 195,' + a.toFixed(2) + ')');
+          } else {
+            ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
 
         if (entered) {
@@ -661,6 +775,27 @@
               ctx.fill();
               ctx.restore();
             }
+
+            if (constellationNodes.length > 1) {
+              ctx.save();
+              ctx.strokeStyle = 'rgba(244, 194, 224, 0.42)';
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              for (var n = 0; n < 10; n++) {
+                var nd = constellationNodes[n];
+                if (n === 0) ctx.moveTo(nd.x, nd.y);
+                else ctx.lineTo(nd.x, nd.y);
+              }
+              ctx.closePath();
+              ctx.stroke();
+
+              for (var k = 0; k < constellationNodes.length; k++) {
+                var node = constellationNodes[k];
+                var pulse = 3.2 + Math.sin(elapsed * 3.2 + k) * 1.1;
+                drawSparkle(node.x, node.y, pulse, '#fdf2f8');
+              }
+              ctx.restore();
+            }
           }
 
           var cycleAge = now - phraseCycleStart;
@@ -675,13 +810,13 @@
 
           var phraseCenterY = Math.max(96, h * 0.16);
           var bgGrad = ctx.createRadialGradient(w * 0.5, phraseCenterY, 10, w * 0.5, phraseCenterY, Math.min(w * 0.48, 300));
-          bgGrad.addColorStop(0, 'rgba(250, 204, 21, 0.28)');
+          bgGrad.addColorStop(0, 'rgba(250, 204, 21, 0.25)');
           bgGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
           ctx.fillStyle = bgGrad;
           ctx.fillRect(0, phraseCenterY - 80, w, 160);
 
-          for (var k = 0; k < goldPhraseGrains.length; k++) {
-            var pg = goldPhraseGrains[k];
+          for (var pgIdx = 0; pgIdx < goldPhraseGrains.length; pgIdx++) {
+            var pg = goldPhraseGrains[pgIdx];
             if (pElapsed < pg.delay) continue;
             pg.x += (pg.tx - pg.x) * 0.095;
             pg.y += (pg.ty - pg.y) * 0.095;
@@ -719,7 +854,7 @@
           }
           if (goldRoseActive) {
             goldRoseProgress = Math.min(1, goldRoseProgress + 0.016);
-            drawGoldRose(w * 0.78, h * 0.56, goldRoseProgress);
+            drawGoldRose(w * 0.22, h * 0.66, goldRoseProgress);
           }
 
           for (var sp = blastSparks.length - 1; sp >= 0; sp--) {
@@ -756,6 +891,7 @@
           introBanner.classList.remove('show');
           catActor.classList.remove('walk-center');
           catActor.classList.add('sit-side');
+          catBubble.classList.add('show');
         }, 4800);
         setTimeout(function () {
           moonWidget.classList.add('show');
@@ -773,6 +909,7 @@
         goldRoseProgress = 0;
         goldShower = [];
         blastSparks = [];
+        buildConstellation();
         buildHeartGrains();
         buildGoldPhraseGrains();
         spawnGoldShower();
@@ -821,18 +958,17 @@
         void catActor.offsetWidth;
         catActor.classList.add('is-playing');
         catBubble.classList.add('show');
-        setTimeout(function () { catBubble.classList.remove('show'); }, 2600);
 
         var rect = catActor.getBoundingClientRect();
         for (var i = 0; i < 6; i++) {
           var hEl = document.createElement('div');
           hEl.className = 'pop-heart';
           hEl.textContent = ['❤️', '💖', '💛'][i % 3];
-          hEl.style.left = (rect.left + rect.width / 2) + 'px';
-          hEl.style.top = (rect.top + 30) + 'px';
-          hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+          hEl.style.left = (rect.left + rect.width * 0.68) + 'px';
+          hEl.style.top = (rect.top + 10) + 'px';
+          hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 70).toFixed(0) + 'px');
           document.body.appendChild(hEl);
-          (function (el) { setTimeout(function () { el.remove(); }, 1100); })(hEl);
+          (function (el) { setTimeout(function () { el.remove(); }, 1150); })(hEl);
         }
       });
 
@@ -859,7 +995,7 @@
 
       document.getElementById('toggle-audio').addEventListener('click', function (e) {
         e.stopPropagation();
-        if (audio.paused) { audio.play(); this.textContent = '🔊 الصوت'; }
+        if (audio.paused) { audio.play(); this.textContent = '🔊 الصوت شغال'; }
         else { audio.pause(); this.textContent = '🔇 مكتوم'; }
       });
 
@@ -873,6 +1009,7 @@
         goldRoseProgress = 0;
         goldShower = [];
         blastSparks = [];
+        buildConstellation();
         buildHeartGrains();
         buildGoldPhraseGrains();
         spawnGoldShower();
