@@ -274,13 +274,12 @@
       100% { opacity: 0; transform: translate(var(--dx, 0px), -85px) scale(1.25); }
     }
 
-    /* انفجار قلب كبير وجواه كلمة "بحبك" عند الضغط في أي مكان */
     .blast-heart-wrap {
       position: fixed;
       pointer-events: none;
       z-index: 55;
-      width: 190px;
-      height: 170px;
+      width: 210px;
+      height: 188px;
       transform: translate(-50%, -50%) scale(0.25);
       opacity: 0;
       display: flex;
@@ -298,7 +297,7 @@
     .blast-heart-wrap span {
       position: relative;
       z-index: 2;
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 900;
       color: #fffbeb;
       text-shadow: 0 2px 12px rgba(136, 19, 55, 0.9);
@@ -306,9 +305,9 @@
     }
     @keyframes heartBlast {
       0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
-      22% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
-      65% { opacity: 1; transform: translate(-50%, -58%) scale(1.06); }
-      100% { opacity: 0; transform: translate(-50%, -78%) scale(1.42); }
+      22% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+      65% { opacity: 1; transform: translate(-50%, -58%) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -78%) scale(1.45); }
     }
 
     .hud {
@@ -479,7 +478,7 @@
 
       function buildHeartGrains() {
         var cx = w * 0.5;
-        var cy = h * 0.47;
+        var cy = h * 0.48;
         var scale = Math.min(w, h) * 0.25;
         var colors = ['#ffe4e6', '#fda4af', '#fb7185', '#f472b6', '#fce7f3'];
         var list = [];
@@ -499,7 +498,7 @@
             speed: 0.018 + Math.random() * 0.022,
             size: 1.4 + Math.random() * 2.2,
             color: colors[Math.floor(Math.random() * colors.length)],
-            alpha: 0.26 + Math.random() * 0.26
+            alpha: 0.24 + Math.random() * 0.24
           });
         }
         heartGrains = list;
@@ -509,8 +508,8 @@
         var off = document.createElement('canvas');
         var octx = off.getContext('2d');
         off.width = Math.min(w * 0.96, 760);
-        off.height = 130;
-        var fontSize = Math.max(30, Math.min(54, Math.floor(off.width / 10.2)));
+        off.height = 136;
+        var fontSize = Math.max(34, Math.min(56, Math.floor(off.width / 9.8)));
         octx.clearRect(0, 0, off.width, off.height);
         octx.fillStyle = '#fff';
         octx.font = '900 ' + fontSize + 'px "Segoe UI", Tahoma, sans-serif';
@@ -530,7 +529,7 @@
         }
 
         var startX = (w - off.width) / 2;
-        var startY = Math.max(92, h * 0.16);
+        var startY = Math.max(96, h * 0.16);
         var palette = ['#fffbeb', '#fef08a', '#facc15', '#fde047'];
         goldPhraseGrains = pts.map(function (p) {
           return {
@@ -538,16 +537,16 @@
             y: -25 - Math.random() * 180,
             tx: startX + p.x,
             ty: startY + p.y,
-            size: 1.9 + Math.random() * 1.4,
+            size: 2.1 + Math.random() * 1.4,
             color: palette[Math.floor(Math.random() * palette.length)],
-            delay: Math.random() * 0.55
+            delay: Math.random() * 0.45
           };
         });
       }
 
       function spawnGoldShower() {
         var palette = ['#fef08a', '#facc15', '#fde047', '#f59e0b'];
-        for (var i = 0; i < 80; i++) {
+        for (var i = 0; i < 85; i++) {
           goldShower.push({
             x: w * 0.08 + Math.random() * w * 0.84,
             y: -15 - Math.random() * 140,
@@ -562,16 +561,16 @@
 
       function spawnBlastSparks(cx, cy) {
         var colors = ['#fef08a', '#fb7185', '#f43f5e', '#fde047', '#fff1f2'];
-        for (var i = 0; i < 36; i++) {
-          var ang = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.2;
-          var spd = 2.8 + Math.random() * 5.2;
+        for (var i = 0; i < 40; i++) {
+          var ang = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.2;
+          var spd = 3 + Math.random() * 5.6;
           blastSparks.push({
             x: cx,
             y: cy,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
             life: 1,
-            size: 2.2 + Math.random() * 3,
+            size: 2.4 + Math.random() * 3.2,
             color: colors[Math.floor(Math.random() * colors.length)]
           });
         }
@@ -673,13 +672,12 @@
           }
           var pElapsed = cycleAge / 1000;
 
-          // طبقة خلفية ذهبية ناعمة لزيادة وضوح الجملة على الموبايل
-          var phraseCenterY = Math.max(92, h * 0.16);
-          var bgGrad = ctx.createRadialGradient(w * 0.5, phraseCenterY, 10, w * 0.5, phraseCenterY, Math.min(w * 0.45, 280));
-          bgGrad.addColorStop(0, 'rgba(250, 204, 21, 0.22)');
+          var phraseCenterY = Math.max(96, h * 0.16);
+          var bgGrad = ctx.createRadialGradient(w * 0.5, phraseCenterY, 10, w * 0.5, phraseCenterY, Math.min(w * 0.48, 300));
+          bgGrad.addColorStop(0, 'rgba(250, 204, 21, 0.28)');
           bgGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
           ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, phraseCenterY - 75, w, 150);
+          ctx.fillRect(0, phraseCenterY - 80, w, 160);
 
           for (var k = 0; k < goldPhraseGrains.length; k++) {
             var pg = goldPhraseGrains[k];
@@ -689,8 +687,8 @@
             ctx.save();
             ctx.globalAlpha = 1;
             ctx.fillStyle = pg.color;
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = 'rgba(250, 204, 21, 0.95)';
+            ctx.shadowBlur = 14;
+            ctx.shadowColor = 'rgba(250, 204, 21, 1)';
             ctx.beginPath();
             ctx.arc(pg.x, pg.y, pg.size, 0, Math.PI * 2);
             ctx.fill();
@@ -799,3 +797,83 @@
             '<defs><linearGradient id="bhGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
               '<stop offset="0%" stop-color="#fb7185"/>' +
               '<stop offset="55%" stop-color="#e11d48"/>' +
+              '<stop offset="100%" stop-color="#facc15"/>' +
+            '</linearGradient></defs>' +
+            '<path d="M60 102 C25 76, 6 54, 6 32 C6 15, 20 5, 34 5 C46 5, 55 12, 60 22 C65 12, 74 5, 86 5 C100 5, 114 15, 114 32 C114 54, 95 76, 60 102 Z" fill="url(#bhGrad)" stroke="#fef08a" stroke-width="3"/>' +
+          '</svg>' +
+          '<span>بحبك</span>';
+        document.body.appendChild(box);
+        setTimeout(function () { box.remove(); }, 1350);
+      });
+
+      catActor.addEventListener('click', function (e) {
+        e.stopPropagation();
+        catActor.classList.remove('is-playing');
+        void catActor.offsetWidth;
+        catActor.classList.add('is-playing');
+        catBubble.classList.add('show');
+        setTimeout(function () { catBubble.classList.remove('show'); }, 2600);
+
+        var rect = catActor.getBoundingClientRect();
+        for (var i = 0; i < 6; i++) {
+          var hEl = document.createElement('div');
+          hEl.className = 'pop-heart';
+          hEl.textContent = ['❤️', '💖', '💛'][i % 3];
+          hEl.style.left = (rect.left + rect.width / 2) + 'px';
+          hEl.style.top = (rect.top + 30) + 'px';
+          hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+          document.body.appendChild(hEl);
+          (function (el) { setTimeout(function () { el.remove(); }, 1100); })(hEl);
+        }
+      });
+
+      moonWidget.addEventListener('click', function (e) {
+        e.stopPropagation();
+        wishBubble.textContent = wishes[wishIdx];
+        wishBubble.classList.add('show');
+        wishIdx = (wishIdx + 1) % wishes.length;
+      });
+
+      envelope.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (letterOpened) return;
+        letterOpened = true;
+        envelope.classList.add('opened');
+        tapCaption.style.opacity = '0';
+        setTimeout(function () {
+          envelopeOuter.style.opacity = '0';
+          envelopeOuter.style.pointerEvents = 'none';
+          loveReveal.classList.add('show');
+          typedEl.textContent = 'بحبك يا سيرا ❤️';
+        }, 1000);
+      });
+
+      document.getElementById('toggle-audio').addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (audio.paused) { audio.play(); this.textContent = '🔊 الصوت'; }
+        else { audio.pause(); this.textContent = '🔇 مكتوم'; }
+      });
+
+      document.getElementById('replay-btn').addEventListener('click', function (e) {
+        e.stopPropagation();
+        letterOpened = false;
+        t0 = Date.now();
+        enterPerf = performance.now();
+        phraseCycleStart = performance.now();
+        goldRoseActive = false;
+        goldRoseProgress = 0;
+        goldShower = [];
+        blastSparks = [];
+        buildHeartGrains();
+        buildGoldPhraseGrains();
+        spawnGoldShower();
+        loveReveal.classList.remove('show');
+        envelope.classList.remove('opened');
+        tapCaption.style.opacity = '1';
+        envelopeOuter.style.opacity = '1';
+        envelopeOuter.style.pointerEvents = 'auto';
+      });
+    })();
+  </script>
+</body>
+</html>
