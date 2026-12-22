@@ -274,31 +274,41 @@
       100% { opacity: 0; transform: translate(var(--dx, 0px), -85px) scale(1.25); }
     }
 
-    .tap-love {
+    /* انفجار قلب كبير وجواه كلمة "بحبك" عند الضغط في أي مكان */
+    .blast-heart-wrap {
       position: fixed;
       pointer-events: none;
       z-index: 55;
+      width: 190px;
+      height: 170px;
+      transform: translate(-50%, -50%) scale(0.25);
+      opacity: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
-      transform: translate(-50%, -50%);
-      animation: tapLoveFloat 1.35s ease-out forwards;
+      justify-content: center;
+      animation: heartBlast 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .tap-love .heart {
-      font-size: 28px;
-      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.75));
+    .blast-heart-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.85));
     }
-    .tap-love .word {
-      font-size: 14px;
+    .blast-heart-wrap span {
+      position: relative;
+      z-index: 2;
+      font-size: 26px;
       font-weight: 900;
-      color: #fde68a;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-      white-space: nowrap;
+      color: #fffbeb;
+      text-shadow: 0 2px 12px rgba(136, 19, 55, 0.9);
+      margin-top: -8px;
     }
-    @keyframes tapLoveFloat {
-      0% { opacity: 1; transform: translate(-50%, -30%) scale(0.75); }
-      100% { opacity: 0; transform: translate(-50%, -140%) scale(1.25); }
+    @keyframes heartBlast {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+      22% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+      65% { opacity: 1; transform: translate(-50%, -58%) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -78%) scale(1.42); }
     }
 
     .hud {
@@ -444,6 +454,7 @@
       var heartGrains = [];
       var goldPhraseGrains = [];
       var goldShower = [];
+      var blastSparks = [];
       var phraseCycleStart = 0;
       var PHRASE_INTERVAL = 5000;
       var goldRoseActive = false;
@@ -468,7 +479,7 @@
 
       function buildHeartGrains() {
         var cx = w * 0.5;
-        var cy = h * 0.46;
+        var cy = h * 0.47;
         var scale = Math.min(w, h) * 0.25;
         var colors = ['#ffe4e6', '#fda4af', '#fb7185', '#f472b6', '#fce7f3'];
         var list = [];
@@ -497,9 +508,9 @@
       function buildGoldPhraseGrains() {
         var off = document.createElement('canvas');
         var octx = off.getContext('2d');
-        off.width = Math.min(w * 0.94, 720);
-        off.height = 120;
-        var fontSize = Math.max(26, Math.min(50, Math.floor(off.width / 11.5)));
+        off.width = Math.min(w * 0.96, 760);
+        off.height = 130;
+        var fontSize = Math.max(30, Math.min(54, Math.floor(off.width / 10.2)));
         octx.clearRect(0, 0, off.width, off.height);
         octx.fillStyle = '#fff';
         octx.font = '900 ' + fontSize + 'px "Segoe UI", Tahoma, sans-serif';
@@ -509,7 +520,7 @@
 
         var data = octx.getImageData(0, 0, off.width, off.height).data;
         var pts = [];
-        var step = 4;
+        var step = 3;
         for (var y = 0; y < off.height; y += step) {
           for (var x = 0; x < off.width; x += step) {
             if (data[(y * off.width + x) * 4 + 3] > 128) {
@@ -519,32 +530,49 @@
         }
 
         var startX = (w - off.width) / 2;
-        var startY = h * 0.16;
-        var palette = ['#fef08a', '#facc15', '#eab308', '#fde68a', '#fffbeb'];
+        var startY = Math.max(92, h * 0.16);
+        var palette = ['#fffbeb', '#fef08a', '#facc15', '#fde047'];
         goldPhraseGrains = pts.map(function (p) {
           return {
-            x: startX + p.x + (Math.random() - 0.5) * 80,
-            y: -25 - Math.random() * 190,
+            x: startX + p.x + (Math.random() - 0.5) * 60,
+            y: -25 - Math.random() * 180,
             tx: startX + p.x,
             ty: startY + p.y,
-            size: 1.7 + Math.random() * 1.5,
+            size: 1.9 + Math.random() * 1.4,
             color: palette[Math.floor(Math.random() * palette.length)],
-            delay: Math.random() * 0.7
+            delay: Math.random() * 0.55
           };
         });
       }
 
       function spawnGoldShower() {
         var palette = ['#fef08a', '#facc15', '#fde047', '#f59e0b'];
-        for (var i = 0; i < 65; i++) {
+        for (var i = 0; i < 80; i++) {
           goldShower.push({
-            x: w * 0.12 + Math.random() * w * 0.76,
-            y: -15 - Math.random() * 120,
-            vx: (Math.random() - 0.5) * 0.7,
-            vy: 1.5 + Math.random() * 2.2,
-            size: 1.5 + Math.random() * 2.2,
+            x: w * 0.08 + Math.random() * w * 0.84,
+            y: -15 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 0.8,
+            vy: 1.8 + Math.random() * 2.5,
+            size: 1.7 + Math.random() * 2.3,
             life: 1,
             color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function spawnBlastSparks(cx, cy) {
+        var colors = ['#fef08a', '#fb7185', '#f43f5e', '#fde047', '#fff1f2'];
+        for (var i = 0; i < 36; i++) {
+          var ang = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.2;
+          var spd = 2.8 + Math.random() * 5.2;
+          blastSparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            size: 2.2 + Math.random() * 3,
+            color: colors[Math.floor(Math.random() * colors.length)]
           });
         }
       }
@@ -552,16 +580,16 @@
       function drawGoldRose(cx, cy, progress) {
         if (progress <= 0) return;
         var p = Math.min(1, progress);
-        var y = cy - (1 - p) * 180;
-        var scale = Math.min(w, h) * 0.0022 * (0.4 + p * 0.6);
+        var y = cy - (1 - p) * 200;
+        var scale = Math.min(w, h) * 0.0024 * (0.45 + p * 0.55);
 
         ctx.save();
         ctx.translate(cx, y);
         ctx.rotate(Math.sin(performance.now() * 0.0012) * 0.08);
         ctx.scale(scale, scale);
         ctx.globalAlpha = Math.min(1, p * 1.2);
-        ctx.shadowBlur = 22;
-        ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
+        ctx.shadowBlur = 24;
+        ctx.shadowColor = 'rgba(250, 204, 21, 0.85)';
 
         ctx.strokeStyle = '#eab308';
         ctx.lineWidth = 6;
@@ -618,19 +646,21 @@
           ctx.fill();
         }
 
-        if (entered && !letterOpened) {
-          for (var j = 0; j < heartGrains.length; j++) {
-            var g = heartGrains[j];
-            if (elapsed < g.delay) continue;
-            g.x += (g.tx - g.x) * g.speed;
-            g.y += (g.ty - g.y) * g.speed;
-            ctx.save();
-            ctx.globalAlpha = g.alpha;
-            ctx.fillStyle = g.color;
-            ctx.beginPath();
-            ctx.arc(g.x, g.y, g.size, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
+        if (entered) {
+          if (!letterOpened) {
+            for (var j = 0; j < heartGrains.length; j++) {
+              var g = heartGrains[j];
+              if (elapsed < g.delay) continue;
+              g.x += (g.tx - g.x) * g.speed;
+              g.y += (g.ty - g.y) * g.speed;
+              ctx.save();
+              ctx.globalAlpha = g.alpha;
+              ctx.fillStyle = g.color;
+              ctx.beginPath();
+              ctx.arc(g.x, g.y, g.size, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
           }
 
           var cycleAge = now - phraseCycleStart;
@@ -638,21 +668,29 @@
             phraseCycleStart = now;
             spawnGoldShower();
             for (var m = 0; m < goldPhraseGrains.length; m++) {
-              goldPhraseGrains[m].y -= 28 + Math.random() * 26;
+              goldPhraseGrains[m].y -= 36 + Math.random() * 34;
             }
           }
           var pElapsed = cycleAge / 1000;
 
+          // طبقة خلفية ذهبية ناعمة لزيادة وضوح الجملة على الموبايل
+          var phraseCenterY = Math.max(92, h * 0.16);
+          var bgGrad = ctx.createRadialGradient(w * 0.5, phraseCenterY, 10, w * 0.5, phraseCenterY, Math.min(w * 0.45, 280));
+          bgGrad.addColorStop(0, 'rgba(250, 204, 21, 0.22)');
+          bgGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, phraseCenterY - 75, w, 150);
+
           for (var k = 0; k < goldPhraseGrains.length; k++) {
             var pg = goldPhraseGrains[k];
             if (pElapsed < pg.delay) continue;
-            pg.x += (pg.tx - pg.x) * 0.085;
-            pg.y += (pg.ty - pg.y) * 0.085;
+            pg.x += (pg.tx - pg.x) * 0.095;
+            pg.y += (pg.ty - pg.y) * 0.095;
             ctx.save();
-            ctx.globalAlpha = 0.96;
+            ctx.globalAlpha = 1;
             ctx.fillStyle = pg.color;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = 'rgba(250, 204, 21, 0.95)';
             ctx.beginPath();
             ctx.arc(pg.x, pg.y, pg.size, 0, Math.PI * 2);
             ctx.fill();
@@ -669,7 +707,7 @@
               continue;
             }
             ctx.save();
-            ctx.globalAlpha = d.life * 0.85;
+            ctx.globalAlpha = d.life * 0.9;
             ctx.fillStyle = d.color;
             ctx.beginPath();
             ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
@@ -681,8 +719,30 @@
             goldRoseActive = true;
           }
           if (goldRoseActive) {
-            goldRoseProgress = Math.min(1, goldRoseProgress + 0.015);
+            goldRoseProgress = Math.min(1, goldRoseProgress + 0.016);
             drawGoldRose(w * 0.78, h * 0.56, goldRoseProgress);
+          }
+
+          for (var sp = blastSparks.length - 1; sp >= 0; sp--) {
+            var b = blastSparks[sp];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vx *= 0.95;
+            b.vy *= 0.95;
+            b.life -= 0.024;
+            if (b.life <= 0) {
+              blastSparks.splice(sp, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = b.life;
+            ctx.fillStyle = b.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = b.color;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
           }
         }
 
@@ -712,6 +772,8 @@
         phraseCycleStart = performance.now();
         goldRoseActive = false;
         goldRoseProgress = 0;
+        goldShower = [];
+        blastSparks = [];
         buildHeartGrains();
         buildGoldPhraseGrains();
         spawnGoldShower();
@@ -725,82 +787,15 @@
       document.addEventListener('pointerdown', function (e) {
         if (!entered) return;
         if (e.target.closest('#hud') || e.target.closest('#cat-actor') || e.target.closest('#moon-widget') || e.target.closest('#envelope')) return;
+
+        spawnBlastSparks(e.clientX, e.clientY);
+
         var box = document.createElement('div');
-        box.className = 'tap-love';
+        box.className = 'blast-heart-wrap';
         box.style.left = e.clientX + 'px';
         box.style.top = e.clientY + 'px';
-        box.innerHTML = '<span class="heart">💛</span><span class="word">بحبك</span>';
-        document.body.appendChild(box);
-        setTimeout(function () { box.remove(); }, 1350);
-      });
-
-      catActor.addEventListener('click', function (e) {
-        e.stopPropagation();
-        catActor.classList.remove('is-playing');
-        void catActor.offsetWidth;
-        catActor.classList.add('is-playing');
-        catBubble.classList.add('show');
-        setTimeout(function () { catBubble.classList.remove('show'); }, 2600);
-
-        var rect = catActor.getBoundingClientRect();
-        for (var i = 0; i < 6; i++) {
-          var hEl = document.createElement('div');
-          hEl.className = 'pop-heart';
-          hEl.textContent = ['❤️', '💖', '💛'][i % 3];
-          hEl.style.left = (rect.left + rect.width / 2) + 'px';
-          hEl.style.top = (rect.top + 30) + 'px';
-          hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
-          document.body.appendChild(hEl);
-          (function (el) { setTimeout(function () { el.remove(); }, 1100); })(hEl);
-        }
-      });
-
-      moonWidget.addEventListener('click', function (e) {
-        e.stopPropagation();
-        wishBubble.textContent = wishes[wishIdx];
-        wishBubble.classList.add('show');
-        wishIdx = (wishIdx + 1) % wishes.length;
-      });
-
-      envelope.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (letterOpened) return;
-        letterOpened = true;
-        envelope.classList.add('opened');
-        tapCaption.style.opacity = '0';
-        setTimeout(function () {
-          envelopeOuter.style.opacity = '0';
-          envelopeOuter.style.pointerEvents = 'none';
-          loveReveal.classList.add('show');
-          typedEl.textContent = 'بحبك يا سيرا ❤️';
-        }, 1000);
-      });
-
-      document.getElementById('toggle-audio').addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (audio.paused) { audio.play(); this.textContent = '🔊 الصوت'; }
-        else { audio.pause(); this.textContent = '🔇 مكتوم'; }
-      });
-
-      document.getElementById('replay-btn').addEventListener('click', function (e) {
-        e.stopPropagation();
-        letterOpened = false;
-        t0 = Date.now();
-        enterPerf = performance.now();
-        phraseCycleStart = performance.now();
-        goldRoseActive = false;
-        goldRoseProgress = 0;
-        goldShower = [];
-        buildHeartGrains();
-        buildGoldPhraseGrains();
-        spawnGoldShower();
-        loveReveal.classList.remove('show');
-        envelope.classList.remove('opened');
-        tapCaption.style.opacity = '1';
-        envelopeOuter.style.opacity = '1';
-        envelopeOuter.style.pointerEvents = 'auto';
-      });
-    })();
-  </script>
-</body>
-</html>
+        box.innerHTML =
+          '<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="bhGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#fb7185"/>' +
+              '<stop offset="55%" stop-color="#e11d48"/>' +
