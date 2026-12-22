@@ -6,21 +6,17 @@
   <title>sira</title>
   <style>
     * { box-sizing: border-box; }
-
-    body {
+    html, body {
       margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 0;
+      width: 100%;
+      height: 100%;
       background: #05060b;
       color: #fff;
-      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       user-select: none;
-      position: relative;
     }
-
     canvas#fx-canvas {
       position: fixed;
       inset: 0;
@@ -29,8 +25,6 @@
       z-index: 1;
       pointer-events: none;
     }
-
-    /* شاشة الدخول لتشغيل الصوت */
     #splash-gate {
       position: fixed;
       inset: 0;
@@ -40,27 +34,20 @@
       align-items: center;
       justify-content: center;
       gap: 18px;
-      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.96), rgba(5, 7, 17, 0.99));
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      background: radial-gradient(circle at center, #1e1b4b, #050711);
+      transition: opacity 0.4s ease;
     }
-
     #splash-gate.hidden {
       opacity: 0;
-      transform: scale(1.05);
       pointer-events: none;
     }
-
     #splash-gate h2 {
       margin: 0;
       font-size: 40px;
       color: #fecdd3;
       letter-spacing: 2px;
-      text-shadow: 0 0 24px rgba(251, 113, 133, 0.55);
     }
-
     #enter-btn {
-      position: relative;
-      z-index: 101;
       padding: 14px 36px;
       font-size: 17px;
       font-weight: 700;
@@ -70,228 +57,152 @@
       cursor: pointer;
       touch-action: manipulation;
       background: linear-gradient(135deg, #fb7185, #e11d48);
-      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.45);
+      box-shadow: 0 10px 30px rgba(225, 29, 72, 0.45);
     }
-
-    /* شريط كود سفلي خفيف مستوحى من الفيديو */
-    .code-strip {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 86px;
-      z-index: 5;
-      background: rgba(6, 7, 13, 0.78);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(6px);
-      padding: 6px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      line-height: 1.45;
-      color: rgba(203, 213, 225, 0.65);
-      direction: ltr;
-      text-align: left;
-      overflow: hidden;
-      white-space: pre;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-
-    .code-strip.hidden { opacity: 0; }
-
-    /* الجملة الترحيبية */
     #intro-banner {
       position: fixed;
-      top: 24px;
+      top: 22px;
       left: 50%;
       transform: translate(-50%, -140px);
       z-index: 40;
       padding: 11px 22px;
       max-width: 92vw;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(254, 205, 211, 0.4);
-      backdrop-filter: blur(10px);
       font-size: clamp(13px, 3.6vw, 20px);
       font-weight: 700;
       color: #ffe4e6;
       text-align: center;
       opacity: 0;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      transition: transform 0.8s ease, opacity 0.8s ease;
       pointer-events: none;
     }
-
     #intro-banner.show {
       transform: translate(-50%, 0);
       opacity: 1;
     }
-
-    /* قمر الأمنيات ثابت ولا يختفي */
     #moon-widget {
       position: fixed;
       top: 0;
-      left: clamp(14px, 4vw, 44px);
+      left: 20px;
       z-index: 35;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      touch-action: manipulation;
       transform: translateY(-220px);
       opacity: 0;
-      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      transition: transform 0.9s ease, opacity 0.8s ease;
     }
-
     #moon-widget.show {
       transform: translateY(0);
       opacity: 1;
     }
-
     .moon-hang {
       display: flex;
       flex-direction: column;
       align-items: center;
       transform-origin: top center;
-      animation: swayMoon 4.2s ease-in-out infinite alternate;
+      animation: swayMoon 4s ease-in-out infinite alternate;
     }
-
     @keyframes swayMoon {
       from { transform: rotate(-4deg); }
       to { transform: rotate(4deg); }
     }
-
     .moon-string {
       width: 2px;
-      height: 46px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(253, 224, 71, 0.85));
+      height: 44px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(253,224,71,0.85));
     }
-
-    .moon-icon {
-      font-size: clamp(54px, 8.5vw, 76px);
-      line-height: 1;
-      filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.6));
-    }
-
-    .moon-label {
-      margin-top: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #fef08a;
-    }
-
+    .moon-icon { font-size: 62px; line-height: 1; }
+    .moon-label { font-size: 12px; font-weight: 700; color: #fef08a; margin-top: 4px; }
     #wish-bubble {
       margin-top: 8px;
-      max-width: 210px;
-      padding: 8px 13px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.88);
+      max-width: 200px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(253, 224, 71, 0.4);
       font-size: 12.5px;
       text-align: center;
       opacity: 0;
-      transform: translateY(-6px);
+      transition: opacity 0.3s ease;
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease;
     }
-
-    #wish-bubble.show { opacity: 1; transform: translateY(0); }
-
-    /* الخطاب */
+    #wish-bubble.show { opacity: 1; }
     #envelope-wrap-outer {
-      position: relative;
-      z-index: 15;
+      position: fixed;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 14px;
+      z-index: 15;
       opacity: 0;
-      transform: translateY(-160px) scale(0.9);
-      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      transform: translateY(-40px) scale(0.92);
+      transition: transform 0.9s ease, opacity 0.8s ease;
       pointer-events: none;
     }
-
     #envelope-wrap-outer.show {
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
-
     .envelope-wrap {
       position: relative;
-      width: min(280px, 76vw);
-      height: 182px;
+      width: min(270px, 76vw);
+      height: 175px;
       cursor: pointer;
-      touch-action: manipulation;
       perspective: 900px;
-      transition: transform 0.5s ease, opacity 0.5s ease;
     }
-
     .envelope-back {
       position: absolute;
       inset: 0;
-      border-radius: 20px;
+      border-radius: 18px;
       background: linear-gradient(145deg, #9f1239, #881337);
-      border: 1px solid rgba(254, 205, 211, 0.28);
-      box-shadow: 0 22px 55px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.35);
     }
-
     .letter-sheet {
       position: absolute;
       left: 7%;
       right: 7%;
       bottom: 10px;
-      height: 148px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+      height: 142px;
+      border-radius: 12px;
+      background: #fff1f2;
       color: #881337;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 12px;
-      text-align: center;
-      transform: translateY(0);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      transition: transform 0.8s ease 0.2s;
       z-index: 2;
     }
-
     .envelope-front {
       position: absolute;
       inset: 0;
-      border-radius: 20px;
-      background: linear-gradient(160deg, #fb7185 0%, #e11d48 100%);
+      border-radius: 18px;
+      background: linear-gradient(160deg, #fb7185, #e11d48);
       clip-path: polygon(0 32%, 50% 68%, 100% 32%, 100% 100%, 0 100%);
       z-index: 3;
       pointer-events: none;
     }
-
     .envelope-flap {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 108px;
-      background: linear-gradient(180deg, #fda4af 0%, #f43f5e 100%);
+      top: 0; left: 0; right: 0;
+      height: 104px;
+      background: linear-gradient(180deg, #fda4af, #f43f5e);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s ease;
       z-index: 4;
       pointer-events: none;
     }
-
     .envelope-wrap.opened .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-    .envelope-wrap.opened .letter-sheet { transform: translateY(145px) scale(1.05); z-index: 6; }
-
-    .tap-caption {
-      font-size: clamp(15px, 3.6vw, 19px);
-      font-weight: 700;
-      color: #fecdd3;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
-      transition: opacity 0.4s ease;
-    }
-
-    /* الكلام النهائي */
+    .envelope-wrap.opened .letter-sheet { transform: translateY(135px) scale(1.04); z-index: 6; }
+    .tap-caption { font-size: 16px; font-weight: 700; color: #fecdd3; }
     #love-reveal {
       position: fixed;
       inset: 0;
@@ -300,117 +211,78 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
       opacity: 0;
-      transform: translateY(40px) scale(0.94);
       pointer-events: none;
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.8s ease;
       z-index: 20;
     }
-
-    #love-reveal.show { opacity: 1; transform: translateY(0) scale(1); }
-
+    #love-reveal.show { opacity: 1; }
     .typewriter {
-      font-size: clamp(38px, 8.8vw, 78px);
+      font-size: clamp(36px, 8.5vw, 72px);
       font-weight: 900;
-      background: linear-gradient(90deg, #fff 0%, #ffe4e6 45%, #fb7185 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 26px rgba(251, 113, 133, 0.65));
-      min-height: 1.2em;
+      color: #ffe4e6;
+      text-shadow: 0 0 24px rgba(251, 113, 133, 0.7);
     }
-
-    .caret {
-      display: inline-block;
-      width: 3px;
-      height: 0.85em;
-      background: #fb7185;
-      margin-right: 6px;
-      vertical-align: -0.08em;
-      animation: blink 0.9s steps(1) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    .subtitle { margin-top: 12px; font-size: clamp(13px, 2.8vw, 16px); color: rgba(255, 255, 255, 0.8); }
-
-    /* القطة البيضاء */
     #cat-actor {
       position: fixed;
-      bottom: 96px;
-      right: -180px;
+      bottom: 84px;
+      right: -160px;
       z-index: 45;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      touch-action: manipulation;
-      transition: right 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transition: right 2s ease;
     }
-
     #cat-actor.walk-center { right: calc(50% - 56px); }
-    #cat-actor.sit-side { right: 18px; transition: right 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
-
+    #cat-actor.sit-side { right: 16px; transition: right 1.5s ease; }
     #cat-bubble {
-      margin-bottom: 6px;
-      padding: 8px 14px;
-      border-radius: 16px 16px 4px 16px;
+      margin-bottom: 4px;
+      padding: 6px 12px;
+      border-radius: 14px;
       background: #fff1f2;
       color: #9f1239;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
-      white-space: nowrap;
       opacity: 0;
-      transform: translateY(10px) scale(0.85);
+      transition: opacity 0.3s ease;
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    #cat-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
-
-    .cat-svg { width: 112px; height: 112px; filter: drop-shadow(0 8px 20px rgba(255, 255, 255, 0.25)); }
+    #cat-bubble.show { opacity: 1; }
+    .cat-svg { width: 108px; height: 108px; }
     .cat-tail { transform-origin: 85px 86px; animation: wagTail 1.8s ease-in-out infinite alternate; }
     @keyframes wagTail { from { transform: rotate(-10deg); } to { transform: rotate(16deg); } }
-
-    #cat-actor.is-walking .cat-body-group { animation: walkBounce 0.42s ease-in-out infinite alternate; }
-    #cat-actor.is-walking .leg-left { transform-origin: 46px 92px; animation: stepLeft 0.42s ease-in-out infinite alternate; }
-    #cat-actor.is-walking .leg-right { transform-origin: 68px 92px; animation: stepRight 0.42s ease-in-out infinite alternate; }
-    @keyframes walkBounce { from { transform: translateY(0); } to { transform: translateY(-5px); } }
-    @keyframes stepLeft { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
-    @keyframes stepRight { from { transform: rotate(14deg); } to { transform: rotate(-14deg); } }
-
     #cat-actor.is-playing .cat-paw { transform-origin: 40px 68px; animation: wavePaw 0.35s ease-in-out 5 alternate; }
-    @keyframes wavePaw { 0% { transform: rotate(0deg) translateY(0); } 100% { transform: rotate(-42deg) translateY(-10px); } }
-
-    .cat-hint { font-size: 11px; color: rgba(255, 255, 255, 0.75); opacity: 0; transition: opacity 0.4s ease; }
-    #cat-actor.sit-side .cat-hint { opacity: 1; }
-
-    .pop-heart {
+    @keyframes wavePaw { from { transform: rotate(0deg); } to { transform: rotate(-42deg) translateY(-10px); } }
+    .code-strip {
       position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 74px;
+      z-index: 5;
+      background: rgba(6, 7, 13, 0.8);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 6px 12px;
+      font-family: monospace;
+      font-size: 11px;
+      color: rgba(203,213,225,0.65);
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      white-space: pre;
       pointer-events: none;
-      z-index: 50;
-      font-size: 20px;
-      animation: popUp 1.1s ease-out forwards;
     }
-    @keyframes popUp {
-      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
-      100% { opacity: 0; transform: translate(var(--dx, 0px), -85px) scale(1.25); }
-    }
-
+    .code-strip.hidden { display: none; }
     .hud {
       position: fixed;
-      bottom: 96px;
-      left: 16px;
+      bottom: 84px; left: 12px;
       z-index: 60;
       display: none;
-      align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(255,255,255,0.15);
     }
-
     .hud button {
       background: transparent;
       border: 0;
@@ -418,10 +290,7 @@
       font-size: 12px;
       cursor: pointer;
       padding: 4px 8px;
-      border-radius: 999px;
-      touch-action: manipulation;
     }
-    .hud button:hover { background: rgba(255, 255, 255, 0.12); }
   </style>
 </head>
 <body>
@@ -429,13 +298,12 @@
 
   <div id="splash-gate">
     <h2>sira</h2>
-    <button id="enter-btn" type="button">تشغيل الصوت والدخول</button>
+    <button id="enter-btn" type="button" onclick="window.startSira && window.startSira()">تشغيل الصوت والدخول</button>
   </div>
 
   <div id="intro-banner">الصفحة دي معمولة مخصوص عشان حبيب عيوني 💖</div>
 
-  <!-- قمر الأمنيات ثابت ولا يختفي -->
-  <div id="moon-widget" role="button" tabindex="0" aria-label="قمر الأمنيات">
+  <div id="moon-widget">
     <div class="moon-hang">
       <div class="moon-string"></div>
       <div class="moon-icon">🌙</div>
@@ -444,9 +312,8 @@
     <div id="wish-bubble"></div>
   </div>
 
-  <!-- الخطاب -->
   <div id="envelope-wrap-outer">
-    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="افتح الخطاب">
+    <div class="envelope-wrap" id="envelope">
       <div class="envelope-back"></div>
       <div class="letter-sheet">
         <div style="font-size:26px;">💖</div>
@@ -458,33 +325,218 @@
     <div class="tap-caption" id="tap-caption">اضغطي عليه يا حبيب عيوني</div>
   </div>
 
-  <!-- الكلام النهائي -->
   <div id="love-reveal">
-    <div class="typewriter"><span id="typed-text"></span><span class="caret"></span></div>
-    <div class="subtitle">اضغطي في أي مكان لإطلاق قلوب نارية ✨</div>
+    <div class="typewriter" id="typed-text"></div>
   </div>
 
-  <!-- القطة البيضاء -->
-  <div id="cat-actor" role="button" tabindex="0" aria-label="القطة البيضاء">
+  <div id="cat-actor">
     <div id="cat-bubble">بحبك وبموت فيكي ❤️</div>
     <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-      <path class="cat-tail" d="M84 86 Q108 78 104 56 Q102 48 96 52" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-      <g class="cat-body-group">
-        <ellipse class="leg-left" cx="46" cy="96" rx="8" ry="12" fill="#f8fafc"/>
-        <ellipse class="leg-right" cx="70" cy="96" rx="8" ry="12" fill="#f8fafc"/>
-        <ellipse cx="60" cy="78" rx="28" ry="22" fill="#ffffff"/>
-        <g class="cat-paw">
-          <ellipse cx="36" cy="74" rx="9" ry="7" fill="#ffffff" stroke="#ffe4e6" stroke-width="1"/>
-          <circle cx="32" cy="74" r="2.2" fill="#fda4af"/>
-        </g>
-        <circle cx="54" cy="48" r="22" fill="#ffffff"/>
-        <polygon points="36,36 33,18 49,29" fill="#ffffff"/>
-        <polygon points="37,33 36,22 46,30" fill="#fda4af"/>
-        <polygon points="62,29 73,17 72,38" fill="#ffffff"/>
-        <polygon points="64,30 71,22 70,35" fill="#fda4af"/>
-        <circle cx="46" cy="47" r="3.4" fill="#1e293b"/>
-        <circle cx="47.2" cy="45.8" r="1.1" fill="#ffffff"/>
-        <circle cx="62" cy="47" r="3.4" fill="#1e293b"/>
-        <circle cx="63.2" cy="45.8" r="1.1" fill="#ffffff"/>
-        <ellipse cx="40" cy="54" rx="4" ry="2.2" fill="#fecdd3" opacity="0.85"/>
-        <ellipse cx="68" cy="5
+      <path class="cat-tail" d="M84 86 Q108 78 104 56 Q102 48 96 52" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="46" cy="96" rx="8" ry="12" fill="#f8fafc"/>
+      <ellipse cx="70" cy="96" rx="8" ry="12" fill="#f8fafc"/>
+      <ellipse cx="60" cy="78" rx="28" ry="22" fill="#fff"/>
+      <g class="cat-paw">
+        <ellipse cx="36" cy="74" rx="9" ry="7" fill="#fff" stroke="#ffe4e6" stroke-width="1"/>
+        <circle cx="32" cy="74" r="2.2" fill="#fda4af"/>
+      </g>
+      <circle cx="54" cy="48" r="22" fill="#fff"/>
+      <polygon points="36,36 33,18 49,29" fill="#fff"/>
+      <polygon points="37,33 36,22 46,30" fill="#fda4af"/>
+      <polygon points="62,29 73,17 72,38" fill="#fff"/>
+      <polygon points="64,30 71,22 70,35" fill="#fda4af"/>
+      <circle cx="46" cy="47" r="3.4" fill="#1e293b"/>
+      <circle cx="62" cy="47" r="3.4" fill="#1e293b"/>
+      <polygon points="54,51 51,54 57,54" fill="#fb7185"/>
+    </svg>
+  </div>
+
+  <div class="code-strip" id="code-strip"></div>
+
+  <div class="hud" id="hud">
+    <button id="toggle-audio" type="button">🔊 الصوت</button>
+    <button id="toggle-code" type="button">{ } الكود</button>
+    <button id="replay-btn" type="button">↻ إعادة</button>
+  </div>
+
+  <audio id="intro-audio" src="https://raw.githubusercontent.com/ziadata48-web/sira/main/.mp3" preload="none" loop></audio>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('fx-canvas');
+      var ctx = canvas.getContext('2d');
+      var gate = document.getElementById('splash-gate');
+      var introBanner = document.getElementById('intro-banner');
+      var moonWidget = document.getElementById('moon-widget');
+      var wishBubble = document.getElementById('wish-bubble');
+      var envelopeOuter = document.getElementById('envelope-wrap-outer');
+      var envelope = document.getElementById('envelope');
+      var tapCaption = document.getElementById('tap-caption');
+      var loveReveal = document.getElementById('love-reveal');
+      var typedEl = document.getElementById('typed-text');
+      var catActor = document.getElementById('cat-actor');
+      var catBubble = document.getElementById('cat-bubble');
+      var hud = document.getElementById('hud');
+      var codeStrip = document.getElementById('code-strip');
+      var audio = document.getElementById('intro-audio');
+
+      var w = 0, h = 0;
+      var sandGrains = [];
+      var entered = false;
+      var letterOpened = false;
+      var t0 = Date.now();
+      var wishIdx = 0;
+      var wishes = [
+        'ربنا يخليكي ليا وميحرمنيش من ضحكتك أبدًا',
+        'أنتِ أحلى حاجة حصلت في أيامي',
+        'دعوتي ليكي دايمًا إن قلبك يفضل مرتاح ومبسوط',
+        'وجودك لوحده بيخلي الدنيا أهون وأجمل'
+      ];
+
+      function isInsideHeart(x, y) {
+        var a = x * x + y * y - 1;
+        return a * a * a - x * x * y * y * y <= 0;
+      }
+
+      function buildSandHeartTargets() {
+        var cx = w * 0.5;
+        var cy = h * 0.42;
+        var scale = Math.min(w, h) * 0.145;
+        var palette = ['#ffe4e6', '#fda4af', '#fb7185', '#f472b6', '#fde68a'];
+        var targetCount = 420;
+        var list = [];
+        var tries = 0;
+        while (list.length < targetCount && tries < 6000) {
+          tries++;
+          var nx = Math.random() * 2.4 - 1.2;
+          var ny = -(Math.random() * 2.2 - 1.0);
+          if (!isInsideHeart(nx, ny)) continue;
+          list.push({
+            x: cx + (Math.random() - 0.5) * Math.min(w * 0.5, 220),
+            y: -20 - Math.random() * (h * 0.35),
+            tx: cx + nx * scale,
+            ty: cy + ny * scale,
+            delay: Math.random() * 1.8,
+            speed: 0.02 + Math.random() * 0.025,
+            size: 1.3 + Math.random() * 1.8,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+        sandGrains = list;
+      }
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        buildSandHeartTargets();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      var codeLines = [
+        'diamondart.dev  # dedicated to sira',
+        'sand_heart = fill_heart_points(density=420)',
+        'for grain in sand_heart: grain.fall_and_settle()'
+      ];
+      var codeIdx = 0;
+      setInterval(function () {
+        codeIdx = (codeIdx + 1) % codeLines.length;
+        codeStrip.textContent = codeLines[codeIdx] + '\n' + codeLines[(codeIdx + 1) % codeLines.length] + '\n' + codeLines[(codeIdx + 2) % codeLines.length];
+      }, 450);
+
+      function draw() {
+        var elapsed = (Date.now() - t0) / 1000;
+        ctx.fillStyle = 'rgba(5, 6, 11, 0.25)';
+        ctx.fillRect(0, 0, w, h);
+
+        if (entered && !letterOpened) {
+          for (var i = 0; i < sandGrains.length; i++) {
+            var g = sandGrains[i];
+            if (elapsed < g.delay) continue;
+            g.x += (g.tx - g.x) * g.speed;
+            g.y += (g.ty - g.y) * g.speed;
+            ctx.fillStyle = g.color;
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, g.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+
+      function runSequence() {
+        catActor.classList.add('walk-center');
+        setTimeout(function () { introBanner.classList.add('show'); }, 2000);
+        setTimeout(function () {
+          introBanner.classList.remove('show');
+          catActor.classList.remove('walk-center');
+          catActor.classList.add('sit-side');
+        }, 4800);
+        setTimeout(function () {
+          moonWidget.classList.add('show');
+          envelopeOuter.classList.add('show');
+        }, 6200);
+      }
+
+      window.startSira = function () {
+        if (entered) return;
+        entered = true;
+        t0 = Date.now();
+        try { audio.play(); } catch (e) {}
+        gate.classList.add('hidden');
+        hud.style.display = 'flex';
+        setTimeout(function () { gate.style.display = 'none'; }, 400);
+        runSequence();
+      };
+
+      catActor.addEventListener('click', function () {
+        catActor.classList.remove('is-playing');
+        void catActor.offsetWidth;
+        catActor.classList.add('is-playing');
+        catBubble.classList.add('show');
+        setTimeout(function () { catBubble.classList.remove('show'); }, 2500);
+      });
+
+      moonWidget.addEventListener('click', function () {
+        wishBubble.textContent = wishes[wishIdx];
+        wishBubble.classList.add('show');
+        wishIdx = (wishIdx + 1) % wishes.length;
+      });
+
+      envelope.addEventListener('click', function () {
+        if (letterOpened) return;
+        letterOpened = true;
+        envelope.classList.add('opened');
+        tapCaption.style.opacity = '0';
+        setTimeout(function () {
+          envelopeOuter.style.opacity = '0';
+          envelopeOuter.style.pointerEvents = 'none';
+          loveReveal.classList.add('show');
+          typedEl.textContent = 'بحبك يا سيرا ❤️';
+        }, 1000);
+      });
+
+      document.getElementById('toggle-audio').addEventListener('click', function () {
+        if (audio.paused) { audio.play(); this.textContent = '🔊 الصوت'; }
+        else { audio.pause(); this.textContent = '🔇 مكتوم'; }
+      });
+
+      document.getElementById('toggle-code').addEventListener('click', function () {
+        codeStrip.classList.toggle('hidden');
+      });
+
+      document.getElementById('replay-btn').addEventListener('click', function () {
+        letterOpened = false;
+        t0 = Date.now();
+        buildSandHeartTargets();
+        loveReveal.classList.remove('show');
+        envelope.classList.remove('opened');
+        tapCaption.style.opacity = '1';
+        envelopeOuter.style.opacity = '1';
+        envelopeOuter.style.pointerEvents = 'auto';
+      });
+    })();
+  </script>
+</body>
+</html>
