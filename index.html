@@ -30,13 +30,56 @@
       pointer-events: none;
     }
 
-    /* شريط كود سفلي مستوحى من الفيديو (قابل للإخفاء) */
+    /* شاشة الدخول لتشغيل الصوت */
+    #splash-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.96), rgba(5, 7, 17, 0.99));
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    #splash-gate.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    #splash-gate h2 {
+      margin: 0;
+      font-size: 40px;
+      color: #fecdd3;
+      letter-spacing: 2px;
+      text-shadow: 0 0 24px rgba(251, 113, 133, 0.55);
+    }
+
+    #enter-btn {
+      position: relative;
+      z-index: 101;
+      padding: 14px 36px;
+      font-size: 17px;
+      font-weight: 700;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      cursor: pointer;
+      touch-action: manipulation;
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.45);
+    }
+
+    /* شريط كود سفلي خفيف مستوحى من الفيديو */
     .code-strip {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 92px;
+      height: 86px;
       z-index: 5;
       background: rgba(6, 7, 13, 0.78);
       border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -51,67 +94,28 @@
       overflow: hidden;
       white-space: pre;
       pointer-events: none;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
     }
 
     .code-strip.hidden { opacity: 0; }
 
-    /* شاشة الدخول لتشغيل الصوت */
-    #splash-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.96), rgba(5, 7, 17, 0.99));
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    #splash-gate.hidden {
-      opacity: 0;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
-
-    #splash-gate h2 {
-      margin: 0;
-      font-size: 40px;
-      color: #fecdd3;
-      letter-spacing: 2px;
-      text-shadow: 0 0 24px rgba(251, 113, 133, 0.55);
-    }
-
-    #enter-btn {
-      padding: 14px 36px;
-      font-size: 17px;
-      font-weight: 700;
-      border: 0;
-      border-radius: 999px;
-      color: #fff;
-      cursor: pointer;
-      background: linear-gradient(135deg, #fb7185, #e11d48);
-      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.45);
-    }
-
     /* الجملة الترحيبية */
     #intro-banner {
       position: fixed;
-      top: 26px;
+      top: 24px;
       left: 50%;
       transform: translate(-50%, -140px);
       z-index: 40;
-      padding: 12px 26px;
+      padding: 11px 22px;
+      max-width: 92vw;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(254, 205, 211, 0.4);
       backdrop-filter: blur(10px);
-      font-size: clamp(14px, 3.8vw, 21px);
+      font-size: clamp(13px, 3.6vw, 20px);
       font-weight: 700;
       color: #ffe4e6;
-      white-space: nowrap;
+      text-align: center;
       opacity: 0;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
       pointer-events: none;
@@ -126,12 +130,13 @@
     #moon-widget {
       position: fixed;
       top: 0;
-      left: clamp(16px, 4vw, 48px);
+      left: clamp(14px, 4vw, 44px);
       z-index: 35;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
+      touch-action: manipulation;
       transform: translateY(-220px);
       opacity: 0;
       transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
@@ -157,31 +162,31 @@
 
     .moon-string {
       width: 2px;
-      height: 50px;
+      height: 46px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(253, 224, 71, 0.85));
     }
 
     .moon-icon {
-      font-size: clamp(58px, 9vw, 78px);
+      font-size: clamp(54px, 8.5vw, 76px);
       line-height: 1;
       filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.6));
     }
 
     .moon-label {
       margin-top: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #fef08a;
     }
 
     #wish-bubble {
       margin-top: 8px;
-      max-width: 220px;
-      padding: 8px 14px;
+      max-width: 210px;
+      padding: 8px 13px;
       border-radius: 14px;
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(253, 224, 71, 0.4);
-      font-size: 13px;
+      font-size: 12.5px;
       text-align: center;
       opacity: 0;
       transform: translateY(-6px);
@@ -216,6 +221,7 @@
       width: min(280px, 76vw);
       height: 182px;
       cursor: pointer;
+      touch-action: manipulation;
       perspective: 900px;
       transition: transform 0.5s ease, opacity 0.5s ease;
     }
@@ -330,18 +336,19 @@
     /* القطة البيضاء */
     #cat-actor {
       position: fixed;
-      bottom: 102px;
+      bottom: 96px;
       right: -180px;
       z-index: 45;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
+      touch-action: manipulation;
       transition: right 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
-    #cat-actor.walk-center { right: calc(50% - 58px); }
-    #cat-actor.sit-side { right: 20px; transition: right 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    #cat-actor.walk-center { right: calc(50% - 56px); }
+    #cat-actor.sit-side { right: 18px; transition: right 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
     #cat-bubble {
       margin-bottom: 6px;
@@ -391,7 +398,7 @@
 
     .hud {
       position: fixed;
-      bottom: 102px;
+      bottom: 96px;
       left: 16px;
       z-index: 60;
       display: none;
@@ -412,6 +419,7 @@
       cursor: pointer;
       padding: 4px 8px;
       border-radius: 999px;
+      touch-action: manipulation;
     }
     .hud button:hover { background: rgba(255, 255, 255, 0.12); }
   </style>
@@ -479,220 +487,4 @@
         <circle cx="62" cy="47" r="3.4" fill="#1e293b"/>
         <circle cx="63.2" cy="45.8" r="1.1" fill="#ffffff"/>
         <ellipse cx="40" cy="54" rx="4" ry="2.2" fill="#fecdd3" opacity="0.85"/>
-        <ellipse cx="68" cy="54" rx="4" ry="2.2" fill="#fecdd3" opacity="0.85"/>
-        <polygon points="54,51 51,54 57,54" fill="#fb7185"/>
-        <path d="M51 56 Q54 59 57 56" fill="none" stroke="#9f1239" stroke-width="1.5" stroke-linecap="round"/>
-      </g>
-    </svg>
-    <div class="cat-hint">اضغطي عليا</div>
-  </div>
-
-  <div class="code-strip" id="code-strip"></div>
-
-  <div class="hud" id="hud">
-    <button id="toggle-audio" type="button">🔊 الصوت</button>
-    <button id="toggle-code" type="button">{ } الكود</button>
-    <button id="replay-btn" type="button">↻ إعادة</button>
-  </div>
-
-  <audio id="intro-audio" src="https://raw.githubusercontent.com/ziadata48-web/sira/main/.mp3" preload="auto" loop></audio>
-
-  <script>
-    const canvas = document.getElementById('fx-canvas');
-    const ctx = canvas.getContext('2d');
-    const codeStrip = document.getElementById('code-strip');
-    const gate = document.getElementById('splash-gate');
-    const enterBtn = document.getElementById('enter-btn');
-    const introBanner = document.getElementById('intro-banner');
-    const moonWidget = document.getElementById('moon-widget');
-    const wishBubble = document.getElementById('wish-bubble');
-    const envelopeOuter = document.getElementById('envelope-wrap-outer');
-    const envelope = document.getElementById('envelope');
-    const tapCaption = document.getElementById('tap-caption');
-    const loveReveal = document.getElementById('love-reveal');
-    const typedEl = document.getElementById('typed-text');
-    const catActor = document.getElementById('cat-actor');
-    const catBubble = document.getElementById('cat-bubble');
-    const hud = document.getElementById('hud');
-    const toggleAudio = document.getElementById('toggle-audio');
-    const toggleCode = document.getElementById('toggle-code');
-    const replayBtn = document.getElementById('replay-btn');
-    const audio = document.getElementById('intro-audio');
-
-    const wishes = [
-      'ربنا يخليكي ليا وميحرمنيش من ضحكتك أبدًا',
-      'أنتِ أحلى حاجة حصلت في أيامي',
-      'دعوتي ليكي دايمًا إن قلبك يفضل مرتاح ومبسوط',
-      'وجودك لوحده بيخلي الدنيا أهون وأجمل',
-      'كل يوم وأنتِ أقرب لقلبي من اللي قبله',
-      'حقك عليا لو زعلتك في يوم، إنتِ غالية أوي'
-    ];
-    let wishIdx = 0;
-    let letterOpened = false;
-    let entered = false;
-    let t0 = performance.now();
-    let typeTimer = null;
-    let catTimer = null;
-    let playTimer = null;
-
-    let w = canvas.width = window.innerWidth;
-    let h = canvas.height = window.innerHeight;
-    window.addEventListener('resize', () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    });
-
-    // كود سفلي خفيف مستوحى من الفيديو
-    const codeLines = [
-      'diamondart.dev ♥  # dedicated to sira',
-      'def petal_shape(u, v): width = 0.75 * (1.0 - 0.48 * u * u)',
-      'def build_flower(spec, rng, detail=1.0, bloom=1.0):',
-      'for petal in bouquet: draw_petal(petal, bloom_factor)',
-      'moon_glow = radial_gradient(sky, center=(0.42, 0.34))'
-    ];
-    let codePos = 0;
-    setInterval(() => {
-      codePos = (codePos + 1) % codeLines.length;
-      const out = [];
-      for (let i = 0; i < 4; i++) out.push(codeLines[(codePos + i) % codeLines.length]);
-      codeStrip.textContent = out.join('\n');
-    }, 320);
-
-    const stars = Array.from({ length: 85 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h * 0.85,
-      r: Math.random() * 1.6 + 0.4,
-      a: Math.random(),
-      s: Math.random() * 0.02 + 0.005
-    }));
-
-    const petals = Array.from({ length: 24 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: -0.00035 - Math.random() * 0.0004,
-      vy: 0.0007 + Math.random() * 0.001,
-      rot: Math.random() * Math.PI * 2,
-      vr: (Math.random() - 0.5) * 0.035,
-      s: 3.5 + Math.random() * 4.5
-    }));
-
-    const flowers = [
-      [-46, -16, 1.0], [36, -24, 0.95], [-10, -46, 1.08], [64, 8, 0.9],
-      [-70, 12, 0.92], [6, -12, 1.02], [22, 24, 0.94], [-36, 26, 0.96]
-    ];
-
-    function drawBackdropMoon(cx, cy, r) {
-      const g = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
-      g.addColorStop(0, 'rgba(226, 218, 212, 0.42)');
-      g.addColorStop(0.65, 'rgba(120, 113, 108, 0.26)');
-      g.addColorStop(1, 'rgba(28, 25, 23, 0.08)');
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawFlower(x, y, scale, bloom) {
-      for (let i = 0; i < 6; i++) {
-        const ang = (Math.PI * 2 * i) / 6 + bloom * 0.2;
-        const dist = (10 + (i % 2) * 4) * scale * bloom;
-        ctx.save();
-        ctx.translate(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist * 0.75);
-        ctx.rotate(ang);
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 207, 232, 0.55)' : 'rgba(244, 114, 182, 0.45)';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 10 * scale * bloom, 5.8 * scale * bloom, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      ctx.beginPath();
-      ctx.arc(x, y, 3.8 * scale, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(254, 240, 138, 0.7)';
-      ctx.fill();
-    }
-
-    function heartPoint(t, scale) {
-      const x = 16 * Math.pow(Math.sin(t), 3);
-      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-      return { x: x * scale, y: y * scale };
-    }
-
-    const particles = [];
-    function launchHeartFirework(cx, cy, scale = 7) {
-      const palette = ['#fb7185', '#f43f5e', '#fda4af', '#f472b6', '#ffffff'];
-      for (let i = 0; i < 42; i++) {
-        const t = (Math.PI * 2 * i) / 42;
-        const hp = heartPoint(t, scale);
-        particles.push({
-          x: cx, y: cy,
-          vx: hp.x * 0.06 + (Math.random() - 0.5) * 0.7,
-          vy: hp.y * 0.06 + (Math.random() - 0.5) * 0.7,
-          life: 1, decay: Math.random() * 0.014 + 0.012,
-          size: Math.random() * 3 + 2,
-          color: palette[Math.floor(Math.random() * palette.length)]
-        });
-      }
-    }
-
-    function animate(now) {
-      const elapsed = entered ? (now - t0) / 1000 : 0;
-      const bloom = Math.min(1, Math.max(0.12, (elapsed - 0.6) / 4.2));
-      const stemGrow = Math.min(1, elapsed / 2.0);
-
-      ctx.fillStyle = 'rgba(5, 6, 11, 0.25)';
-      ctx.fillRect(0, 0, w, h);
-
-      // نجوم
-      for (const st of stars) {
-        st.a += st.s;
-        const alpha = 0.25 + Math.sin(st.a) * 0.4;
-        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
-        ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // قمر وبوكيه ورد مستوحى من الفيديو في الخلفية
-      const moonR = Math.min(w, h) * 0.17;
-      drawBackdropMoon(w * 0.46, h * 0.34, moonR);
-
-      const bx = w * 0.56;
-      const by = h * 0.52;
-      const sc = Math.min(w, h) / 430;
-
-      ctx.strokeStyle = 'rgba(214, 180, 165, 0.35)';
-      ctx.lineWidth = 1.6;
-      for (const [fx, fy] of flowers) {
-        ctx.beginPath();
-        ctx.moveTo(bx + 14 * sc, by + 110 * sc * stemGrow);
-        ctx.quadraticCurveTo(bx + fx * 0.4 * sc, by + 48 * sc, bx + fx * sc, by + fy * sc);
-        ctx.stroke();
-      }
-      if (entered) {
-        for (const [fx, fy, fs] of flowers) {
-          drawFlower(bx + fx * sc, by + fy * sc, fs * sc, bloom);
-        }
-      }
-
-      // بتلات متساقطة
-      for (const p of petals) {
-        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-        if (p.y > 0.92 || p.x < -0.05) {
-          p.x = 0.35 + Math.random() * 0.65;
-          p.y = -0.04;
-        }
-        ctx.save();
-        ctx.translate(p.x * w, p.y * h);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = 'rgba(251, 207, 232, 0.55)';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // ألعاب نارية
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles
+        <ellipse cx="68" cy="5
