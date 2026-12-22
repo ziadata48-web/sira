@@ -30,6 +30,19 @@
       pointer-events: none;
     }
 
+    canvas#bloom-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 26;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    canvas#bloom-canvas.show { opacity: 1; }
+    canvas#bloom-canvas.fade-out { opacity: 0; transition: opacity 1.1s ease; }
+
     #splash-gate {
       position: fixed;
       inset: 0;
@@ -196,18 +209,6 @@
       transition: opacity 0.35s ease;
     }
 
-    /* وميض وردي كريمي ناعم لحظة فتح الظرف */
-    #blush-flash {
-      position: fixed;
-      inset: 0;
-      z-index: 25;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(circle at center, rgba(255, 241, 242, 0.65) 0%, rgba(251, 207, 232, 0.38) 45%, rgba(254, 243, 199, 0.14) 75%, transparent 100%);
-      transition: opacity 0.8s ease;
-    }
-    #blush-flash.show { opacity: 1; }
-
     #love-reveal {
       position: fixed;
       inset: 0;
@@ -219,14 +220,14 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.9s ease;
-      z-index: 30;
+      z-index: 32;
     }
     #love-reveal.show { opacity: 1; }
     .typewriter {
       font-size: clamp(36px, 8.5vw, 74px);
       font-weight: 900;
       color: #fff1f2;
-      text-shadow: 0 0 28px rgba(251, 113, 133, 0.8), 0 0 18px rgba(254, 240, 138, 0.45);
+      text-shadow: 0 0 28px rgba(251, 113, 133, 0.85), 0 0 20px rgba(254, 240, 138, 0.55);
     }
 
     #cat-actor {
@@ -342,7 +343,7 @@
 </head>
 <body>
   <canvas id="fx-canvas"></canvas>
-  <div id="blush-flash"></div>
+  <canvas id="bloom-canvas"></canvas>
 
   <div id="splash-gate">
     <h2>sira</h2>
@@ -496,12 +497,61 @@
         return c.toDataURL('image/png');
       }
 
+      // توليد وردات مائية متعددة الطبقات لملء الشاشة زي الفيديو
+      function makeFlowerSprite(outerColor, midColor, innerColor, petalsCount) {
+        var c = document.createElement('canvas');
+        c.width = 220; c.height = 220;
+        var g = c.getContext('2d');
+        g.translate(110, 110);
+
+        for (var layer = 0; layer < 3; layer++) {
+          var count = petalsCount - layer * 2;
+          var radius = 78 - layer * 19;
+          var col = layer === 0 ? outerColor : (layer === 1 ? midColor : innerColor);
+          for (var i = 0; i < count; i++) {
+            var ang = (Math.PI * 2 * i) / count + layer * 0.42;
+            g.save();
+            g.rotate(ang);
+            var grad = g.createRadialGradient(0, -radius * 0.45, 4, 0, -radius * 0.52, radius * 0.65);
+            grad.addColorStop(0, '#fff7f9');
+            grad.addColorStop(0.35, col);
+            grad.addColorStop(1, 'rgba(136, 19, 55, 0.25)');
+            g.fillStyle = grad;
+            g.beginPath();
+            g.ellipse(0, -radius * 0.55, radius * 0.46, radius * 0.62, 0, 0, Math.PI * 2);
+            g.fill();
+            g.strokeStyle = 'rgba(254, 240, 138, 0.32)';
+            g.lineWidth = 1.2;
+            g.stroke();
+            g.restore();
+          }
+        }
+        var centerGrad = g.createRadialGradient(0, 0, 2, 0, 0, 22);
+        centerGrad.addColorStop(0, '#fef9c3');
+        centerGrad.addColorStop(0.7, '#f59e0b');
+        centerGrad.addColorStop(1, 'rgba(245,158,11,0)');
+        g.fillStyle = centerGrad;
+        g.beginPath(); g.arc(0, 0, 22, 0, Math.PI * 2); g.fill();
+        return c;
+      }
+
+      var flowerSprites = [
+        makeFlowerSprite('#f9a8d4', '#fbcfe8', '#fff1f2', 9),
+        makeFlowerSprite('#fda4af', '#fecdd3', '#fef3c7', 8),
+        makeFlowerSprite('#f472b6', '#f9a8d4', '#fce7f3', 10),
+        makeFlowerSprite('#fed7aa', '#ffedd5', '#fef9c3', 7),
+        makeFlowerSprite('#e879f9', '#f5d0fe', '#fff1f2', 8)
+      ];
+
       document.getElementById('moon-img').src = makeMoonDataURL();
       document.getElementById('envelope-img').src = makeEnvelopeDataURL();
       document.getElementById('cat-img').src = makeCatDataURL();
 
       var canvas = document.getElementById('fx-canvas');
       var ctx = canvas.getContext('2d');
+      var bloomCanvas = document.getElementById('bloom-canvas');
+      var bctx = bloomCanvas.getContext('2d');
+
       var gate = document.getElementById('splash-gate');
       var introBanner = document.getElementById('intro-banner');
       var moonWidget = document.getElementById('moon-widget');
@@ -509,7 +559,6 @@
       var envelopeOuter = document.getElementById('envelope-wrap-outer');
       var envelope = document.getElementById('envelope');
       var tapCaption = document.getElementById('tap-caption');
-      var blushFlash = document.getElementById('blush-flash');
       var loveReveal = document.getElementById('love-reveal');
       var typedEl = document.getElementById('typed-text');
       var catActor = document.getElementById('cat-actor');
@@ -536,7 +585,9 @@
       var goldPhraseGrains = [];
       var goldShower = [];
       var blastSparks = [];
-      var petalBurst = [];
+      var bloomFlowers = [];
+      var bloomActive = false;
+      var bloomStart = 0;
       var phraseCycleStart = 0;
       var PHRASE_INTERVAL = 5000;
       var goldRoseActive = false;
@@ -605,491 +656,4 @@
 
       function buildGoldPhraseGrains() {
         var off = document.createElement('canvas');
-        var octx = off.getContext('2d');
-        off.width = Math.min(w * 0.96, 760);
-        off.height = 136;
-        var fontSize = Math.max(34, Math.min(56, Math.floor(off.width / 9.8)));
-        octx.clearRect(0, 0, off.width, off.height);
-        octx.fillStyle = '#fff';
-        octx.font = '900 ' + fontSize + 'px "Segoe UI", Tahoma, sans-serif';
-        octx.textAlign = 'center';
-        octx.textBaseline = 'middle';
-        octx.fillText('انتي اغلي حاجه عندي', off.width / 2, off.height / 2);
-
-        var data = octx.getImageData(0, 0, off.width, off.height).data;
-        var pts = [];
-        var step = 3;
-        for (var y = 0; y < off.height; y += step) {
-          for (var x = 0; x < off.width; x += step) {
-            if (data[(y * off.width + x) * 4 + 3] > 128) {
-              pts.push({ x: x, y: y });
-            }
-          }
-        }
-
-        var startX = (w - off.width) / 2;
-        var startY = Math.max(96, h * 0.16);
-        var palette = ['#fffbeb', '#fef08a', '#facc15', '#fde047'];
-        goldPhraseGrains = pts.map(function (p) {
-          return {
-            x: startX + p.x + (Math.random() - 0.5) * 60,
-            y: -25 - Math.random() * 180,
-            tx: startX + p.x,
-            ty: startY + p.y,
-            size: 2.1 + Math.random() * 1.4,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            delay: Math.random() * 0.45
-          };
-        });
-      }
-
-      function spawnGoldShower() {
-        var palette = ['#fef08a', '#facc15', '#fde047', '#f59e0b'];
-        for (var i = 0; i < 85; i++) {
-          goldShower.push({
-            x: w * 0.08 + Math.random() * w * 0.84,
-            y: -15 - Math.random() * 140,
-            vx: (Math.random() - 0.5) * 0.8,
-            vy: 1.8 + Math.random() * 2.5,
-            size: 1.7 + Math.random() * 2.3,
-            life: 1,
-            color: palette[Math.floor(Math.random() * palette.length)]
-          });
-        }
-      }
-
-      // انفجار الورد الوردي الفاتح + كريمي + ذهبي عند فتح الظرف
-      function spawnBlushPetalBurst(cx, cy) {
-        var colors = ['#fbcfe8', '#fce7f3', '#fff1f2', '#fed7aa', '#fef08a', '#f9a8d4'];
-        for (var i = 0; i < 95; i++) {
-          var ang = Math.random() * Math.PI * 2;
-          var spd = 2.4 + Math.random() * 8.6;
-          petalBurst.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 2.2,
-            g: 0.09 + Math.random() * 0.06,
-            rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.14,
-            rx: 8 + Math.random() * 12,
-            ry: 5 + Math.random() * 7,
-            life: 1,
-            decay: 0.008 + Math.random() * 0.007,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            goldEdge: Math.random() < 0.25
-          });
-        }
-      }
-
-      function spawnBlastSparks(cx, cy) {
-        var colors = ['#fef08a', '#fbcfe8', '#f5d0fe', '#fde047', '#ffffff'];
-        for (var i = 0; i < 40; i++) {
-          var ang = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.2;
-          var spd = 3 + Math.random() * 5.6;
-          blastSparks.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            life: 1,
-            size: 2.4 + Math.random() * 3.2,
-            color: colors[Math.floor(Math.random() * colors.length)]
-          });
-        }
-      }
-
-      function drawSparkle(x, y, r, color) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.fillStyle = color;
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = color;
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 2.1);
-        ctx.quadraticCurveTo(0, 0, r * 2.1, 0);
-        ctx.quadraticCurveTo(0, 0, 0, r * 2.1);
-        ctx.quadraticCurveTo(0, 0, -r * 2.1, 0);
-        ctx.quadraticCurveTo(0, 0, 0, -r * 2.1);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function drawGoldRose(cx, cy, progress) {
-        if (progress <= 0) return;
-        var p = Math.min(1, progress);
-        var y = cy - (1 - p) * 200;
-        var scale = Math.min(w, h) * 0.0022 * (0.45 + p * 0.55);
-
-        ctx.save();
-        ctx.translate(cx, y);
-        ctx.rotate(Math.sin(performance.now() * 0.0012) * 0.08);
-        ctx.scale(scale, scale);
-        ctx.globalAlpha = Math.min(1, p * 1.2);
-        ctx.shadowBlur = 24;
-        ctx.shadowColor = 'rgba(250, 204, 21, 0.85)';
-
-        ctx.strokeStyle = '#eab308';
-        ctx.lineWidth = 6;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(0, 12);
-        ctx.quadraticCurveTo(8, 52, 0, 96);
-        ctx.stroke();
-
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath();
-        ctx.ellipse(-15, 56, 16, 7, -0.45, 0, Math.PI * 2);
-        ctx.ellipse(15, 66, 16, 7, 0.45, 0, Math.PI * 2);
-        ctx.fill();
-
-        var petalColors = ['#ca8a04', '#eab308', '#facc15', '#fef08a'];
-        for (var r = 0; r < 4; r++) {
-          var count = 6 - r;
-          var rad = 32 - r * 6;
-          for (var i = 0; i < count; i++) {
-            var ang = (Math.PI * 2 * i) / count + r * 0.45;
-            ctx.save();
-            ctx.rotate(ang);
-            ctx.fillStyle = petalColors[r];
-            ctx.beginPath();
-            ctx.ellipse(0, -rad * 0.55, rad * 0.52, rad * 0.72, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-        ctx.restore();
-      }
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-        buildStars();
-        buildConstellation();
-        buildHeartGrains();
-        buildGoldPhraseGrains();
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      function draw(now) {
-        var elapsed = (Date.now() - t0) / 1000;
-        ctx.clearRect(0, 0, w, h);
-
-        for (var i = 0; i < stars.length; i++) {
-          var s = stars[i];
-          var a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(elapsed * 2.2 + s.p));
-          if (s.sparkle && a > 0.65) {
-            drawSparkle(s.x, s.y, s.r * 1.4, 'rgba(254, 249, 195,' + a.toFixed(2) + ')');
-          } else {
-            ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        if (entered) {
-          if (!letterOpened) {
-            for (var j = 0; j < heartGrains.length; j++) {
-              var g = heartGrains[j];
-              if (elapsed < g.delay) continue;
-              g.x += (g.tx - g.x) * g.speed;
-              g.y += (g.ty - g.y) * g.speed;
-              ctx.save();
-              ctx.globalAlpha = g.alpha;
-              ctx.fillStyle = g.color;
-              ctx.beginPath();
-              ctx.arc(g.x, g.y, g.size, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.restore();
-            }
-
-            if (constellationNodes.length > 1) {
-              ctx.save();
-              ctx.strokeStyle = 'rgba(244, 194, 224, 0.42)';
-              ctx.lineWidth = 1.4;
-              ctx.beginPath();
-              for (var n = 0; n < 10; n++) {
-                var nd = constellationNodes[n];
-                if (n === 0) ctx.moveTo(nd.x, nd.y);
-                else ctx.lineTo(nd.x, nd.y);
-              }
-              ctx.closePath();
-              ctx.stroke();
-
-              for (var k = 0; k < constellationNodes.length; k++) {
-                var node = constellationNodes[k];
-                var pulse = 3.2 + Math.sin(elapsed * 3.2 + k) * 1.1;
-                drawSparkle(node.x, node.y, pulse, '#fdf2f8');
-              }
-              ctx.restore();
-            }
-          }
-
-          var cycleAge = now - phraseCycleStart;
-          if (cycleAge >= PHRASE_INTERVAL) {
-            phraseCycleStart = now;
-            spawnGoldShower();
-            for (var m = 0; m < goldPhraseGrains.length; m++) {
-              goldPhraseGrains[m].y -= 36 + Math.random() * 34;
-            }
-          }
-          var pElapsed = cycleAge / 1000;
-
-          var phraseCenterY = Math.max(96, h * 0.16);
-          var bgGrad = ctx.createRadialGradient(w * 0.5, phraseCenterY, 10, w * 0.5, phraseCenterY, Math.min(w * 0.48, 300));
-          bgGrad.addColorStop(0, 'rgba(250, 204, 21, 0.25)');
-          bgGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, phraseCenterY - 80, w, 160);
-
-          for (var pgIdx = 0; pgIdx < goldPhraseGrains.length; pgIdx++) {
-            var pg = goldPhraseGrains[pgIdx];
-            if (pElapsed < pg.delay) continue;
-            pg.x += (pg.tx - pg.x) * 0.095;
-            pg.y += (pg.ty - pg.y) * 0.095;
-            ctx.save();
-            ctx.globalAlpha = 1;
-            ctx.fillStyle = pg.color;
-            ctx.shadowBlur = 14;
-            ctx.shadowColor = 'rgba(250, 204, 21, 1)';
-            ctx.beginPath();
-            ctx.arc(pg.x, pg.y, pg.size, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-
-          for (var sh = goldShower.length - 1; sh >= 0; sh--) {
-            var d = goldShower[sh];
-            d.x += d.vx;
-            d.y += d.vy;
-            d.life -= 0.008;
-            if (d.life <= 0 || d.y > h) {
-              goldShower.splice(sh, 1);
-              continue;
-            }
-            ctx.save();
-            ctx.globalAlpha = d.life * 0.9;
-            ctx.fillStyle = d.color;
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-
-          if ((now - enterPerf) >= 10000) {
-            goldRoseActive = true;
-          }
-          if (goldRoseActive) {
-            goldRoseProgress = Math.min(1, goldRoseProgress + 0.016);
-            drawGoldRose(w * 0.22, h * 0.66, goldRoseProgress);
-          }
-
-          // رسم بتلات الورد المنفجرة من الظرف
-          for (var pt = petalBurst.length - 1; pt >= 0; pt--) {
-            var p = petalBurst[pt];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += p.g;
-            p.vx *= 0.985;
-            p.rot += p.vrot;
-            p.life -= p.decay;
-            if (p.life <= 0 || p.y > h + 40) {
-              petalBurst.splice(pt, 1);
-              continue;
-            }
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.globalAlpha = Math.min(1, p.life * 1.15);
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
-            ctx.fill();
-            if (p.goldEdge) {
-              ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
-              ctx.lineWidth = 1.2;
-              ctx.stroke();
-            }
-            ctx.restore();
-          }
-
-          for (var sp = blastSparks.length - 1; sp >= 0; sp--) {
-            var b = blastSparks[sp];
-            b.x += b.vx;
-            b.y += b.vy;
-            b.vx *= 0.95;
-            b.vy *= 0.95;
-            b.life -= 0.024;
-            if (b.life <= 0) {
-              blastSparks.splice(sp, 1);
-              continue;
-            }
-            ctx.save();
-            ctx.globalAlpha = b.life;
-            ctx.fillStyle = b.color;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = b.color;
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-
-        requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
-
-      function runSequence() {
-        catActor.classList.add('walk-center');
-        setTimeout(function () { introBanner.classList.add('show'); }, 2000);
-        setTimeout(function () {
-          introBanner.classList.remove('show');
-          catActor.classList.remove('walk-center');
-          catActor.classList.add('sit-side');
-          catBubble.classList.add('show');
-        }, 4800);
-        setTimeout(function () {
-          moonWidget.classList.add('show');
-          envelopeOuter.classList.add('show');
-        }, 6200);
-      }
-
-      window.startSira = function () {
-        if (entered) return;
-        entered = true;
-        t0 = Date.now();
-        enterPerf = performance.now();
-        phraseCycleStart = performance.now();
-        goldRoseActive = false;
-        goldRoseProgress = 0;
-        goldShower = [];
-        blastSparks = [];
-        petalBurst = [];
-        buildConstellation();
-        buildHeartGrains();
-        buildGoldPhraseGrains();
-        spawnGoldShower();
-        try { audio.play(); } catch (e) {}
-        gate.classList.add('hidden');
-        hud.style.display = 'flex';
-        setTimeout(function () { gate.style.display = 'none'; }, 400);
-        runSequence();
-      };
-
-      document.addEventListener('pointerdown', function (e) {
-        if (!entered) return;
-        if (e.target.closest('#hud') || e.target.closest('#cat-actor') || e.target.closest('#moon-widget') || e.target.closest('#envelope')) return;
-
-        spawnBlastSparks(e.clientX, e.clientY);
-
-        var box = document.createElement('div');
-        box.className = 'blast-heart-wrap';
-        box.style.left = e.clientX + 'px';
-        box.style.top = e.clientY + 'px';
-        box.innerHTML =
-          '<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-              '<linearGradient id="glassFill" x1="15%" y1="0%" x2="85%" y2="100%">' +
-                '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>' +
-                '<stop offset="52%" stop-color="#fda4af" stop-opacity="0.16"/>' +
-                '<stop offset="100%" stop-color="#fef08a" stop-opacity="0.22"/>' +
-              '</linearGradient>' +
-              '<linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">' +
-                '<stop offset="0%" stop-color="#fffbeb"/>' +
-                '<stop offset="50%" stop-color="#fbcfe8"/>' +
-                '<stop offset="100%" stop-color="#facc15"/>' +
-              '</linearGradient>' +
-            '</defs>' +
-            '<path d="M60 102 C25 76, 6 54, 6 32 C6 15, 20 5, 34 5 C46 5, 55 12, 60 22 C65 12, 74 5, 86 5 C100 5, 114 15, 114 32 C114 54, 95 76, 60 102 Z" fill="url(#glassFill)" stroke="url(#glassRim)" stroke-width="2.6"/>' +
-            '<path d="M24 30 C24 19, 34 15, 44 19" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>' +
-          '</svg>' +
-          '<span>بحبك</span>';
-        document.body.appendChild(box);
-        setTimeout(function () { box.remove(); }, 1380);
-      });
-
-      catActor.addEventListener('click', function (e) {
-        e.stopPropagation();
-        catActor.classList.remove('is-playing');
-        void catActor.offsetWidth;
-        catActor.classList.add('is-playing');
-        catBubble.classList.add('show');
-
-        var rect = catActor.getBoundingClientRect();
-        for (var i = 0; i < 6; i++) {
-          var hEl = document.createElement('div');
-          hEl.className = 'pop-heart';
-          hEl.textContent = ['❤️', '💖', '💛'][i % 3];
-          hEl.style.left = (rect.left + rect.width * 0.68) + 'px';
-          hEl.style.top = (rect.top + 10) + 'px';
-          hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 70).toFixed(0) + 'px');
-          document.body.appendChild(hEl);
-          (function (el) { setTimeout(function () { el.remove(); }, 1150); })(hEl);
-        }
-      });
-
-      moonWidget.addEventListener('click', function (e) {
-        e.stopPropagation();
-        wishBubble.textContent = wishes[wishIdx];
-        wishBubble.classList.add('show');
-        wishIdx = (wishIdx + 1) % wishes.length;
-      });
-
-      envelope.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (letterOpened) return;
-        letterOpened = true;
-        var rect = envelope.getBoundingClientRect();
-        var cx = rect.left + rect.width / 2;
-        var cy = rect.top + rect.height / 2;
-
-        envelope.classList.add('opened');
-        tapCaption.style.opacity = '0';
-        blushFlash.classList.add('show');
-        spawnBlushPetalBurst(cx, cy);
-        spawnBlastSparks(cx, cy);
-
-        setTimeout(function () {
-          blushFlash.classList.remove('show');
-          envelopeOuter.style.opacity = '0';
-          envelopeOuter.style.pointerEvents = 'none';
-          loveReveal.classList.add('show');
-          typedEl.textContent = 'بحبك يا سيرا ❤️';
-        }, 1050);
-      });
-
-      document.getElementById('toggle-audio').addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (audio.paused) { audio.play(); this.textContent = '🔊 الصوت شغال'; }
-        else { audio.pause(); this.textContent = '🔇 مكتوم'; }
-      });
-
-      document.getElementById('replay-btn').addEventListener('click', function (e) {
-        e.stopPropagation();
-        letterOpened = false;
-        t0 = Date.now();
-        enterPerf = performance.now();
-        phraseCycleStart = performance.now();
-        goldRoseActive = false;
-        goldRoseProgress = 0;
-        goldShower = [];
-        blastSparks = [];
-        petalBurst = [];
-        buildConstellation();
-        buildHeartGrains();
-        buildGoldPhraseGrains();
-        spawnGoldShower();
-        blushFlash.classList.remove('show');
-        loveReveal.classList.remove('show');
-        envelope.classList.remove('opened');
-        tapCaption.style.opacity = '1';
-        envelopeOuter.style.opacity = '1';
-        envelopeOuter.style.pointerEvents = 'auto';
-      });
-    })();
-  </script>
-</body>
-</html>
+        var octx =
