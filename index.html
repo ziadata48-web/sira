@@ -10,7 +10,7 @@
     body {
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(ellipse at bottom, #1b1136 0%, #0d1326 55%, #050711 100%);
+      background: #05060b;
       color: #fff;
       min-height: 100vh;
       overflow: hidden;
@@ -29,6 +29,32 @@
       z-index: 1;
       pointer-events: none;
     }
+
+    /* شريط كود سفلي مستوحى من الفيديو (قابل للإخفاء) */
+    .code-strip {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 92px;
+      z-index: 5;
+      background: rgba(6, 7, 13, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      color: rgba(203, 213, 225, 0.65);
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      white-space: pre;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .code-strip.hidden { opacity: 0; }
 
     /* شاشة الدخول لتشغيل الصوت */
     #splash-gate {
@@ -68,32 +94,24 @@
       cursor: pointer;
       background: linear-gradient(135deg, #fb7185, #e11d48);
       box-shadow: 0 12px 32px rgba(225, 29, 72, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    #enter-btn:hover {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 16px 40px rgba(225, 29, 72, 0.6);
-    }
-
-    /* الجملة الترحيبية اللي بتنزل ثم تختفي */
+    /* الجملة الترحيبية */
     #intro-banner {
       position: fixed;
-      top: 28px;
+      top: 26px;
       left: 50%;
       transform: translate(-50%, -140px);
       z-index: 40;
-      padding: 13px 28px;
+      padding: 12px 26px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(254, 205, 211, 0.4);
       backdrop-filter: blur(10px);
-      font-size: clamp(15px, 4vw, 22px);
+      font-size: clamp(14px, 3.8vw, 21px);
       font-weight: 700;
       color: #ffe4e6;
-      text-align: center;
       white-space: nowrap;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       opacity: 0;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
       pointer-events: none;
@@ -104,7 +122,7 @@
       opacity: 1;
     }
 
-    /* قمر الأمنيات ثابت دائماً ولا يختفي */
+    /* قمر الأمنيات ثابت ولا يختفي */
     #moon-widget {
       position: fixed;
       top: 0;
@@ -139,20 +157,14 @@
 
     .moon-string {
       width: 2px;
-      height: 55px;
+      height: 50px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(253, 224, 71, 0.85));
-      box-shadow: 0 0 10px rgba(253, 224, 71, 0.5);
     }
 
     .moon-icon {
-      font-size: clamp(64px, 10vw, 86px);
+      font-size: clamp(58px, 9vw, 78px);
       line-height: 1;
-      filter: drop-shadow(0 0 26px rgba(253, 224, 71, 0.6));
-      transition: transform 0.25s ease;
-    }
-
-    #moon-widget:hover .moon-icon {
-      transform: scale(1.08);
+      filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.6));
     }
 
     .moon-label {
@@ -160,19 +172,16 @@
       font-size: 13px;
       font-weight: 700;
       color: #fef08a;
-      text-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
     }
 
     #wish-bubble {
-      margin-top: 10px;
+      margin-top: 8px;
       max-width: 220px;
       padding: 8px 14px;
       border-radius: 14px;
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.86);
       border: 1px solid rgba(253, 224, 71, 0.4);
-      backdrop-filter: blur(8px);
       font-size: 13px;
-      color: #fff;
       text-align: center;
       opacity: 0;
       transform: translateY(-6px);
@@ -180,10 +189,7 @@
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    #wish-bubble.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    #wish-bubble.show { opacity: 1; transform: translateY(0); }
 
     /* الخطاب */
     #envelope-wrap-outer {
@@ -192,7 +198,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       opacity: 0;
       transform: translateY(-160px) scale(0.9);
       transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
@@ -207,15 +213,11 @@
 
     .envelope-wrap {
       position: relative;
-      width: min(290px, 78vw);
-      height: 190px;
+      width: min(280px, 76vw);
+      height: 182px;
       cursor: pointer;
       perspective: 900px;
       transition: transform 0.5s ease, opacity 0.5s ease;
-    }
-
-    .envelope-wrap:hover:not(.opened) {
-      transform: translateY(-5px) scale(1.02);
     }
 
     .envelope-back {
@@ -224,7 +226,7 @@
       border-radius: 20px;
       background: linear-gradient(145deg, #9f1239, #881337);
       border: 1px solid rgba(254, 205, 211, 0.28);
-      box-shadow: 0 22px 55px rgba(225, 29, 72, 0.32);
+      box-shadow: 0 22px 55px rgba(225, 29, 72, 0.35);
     }
 
     .letter-sheet {
@@ -232,7 +234,7 @@
       left: 7%;
       right: 7%;
       bottom: 10px;
-      height: 155px;
+      height: 148px;
       border-radius: 14px;
       background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
       color: #881337;
@@ -243,7 +245,6 @@
       gap: 6px;
       padding: 12px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       transform: translateY(0);
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
       z-index: 2;
@@ -264,7 +265,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 112px;
+      height: 108px;
       background: linear-gradient(180deg, #fda4af 0%, #f43f5e 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
@@ -273,25 +274,18 @@
       pointer-events: none;
     }
 
-    .envelope-wrap.opened .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-
-    .envelope-wrap.opened .letter-sheet {
-      transform: translateY(150px) scale(1.05);
-      z-index: 6;
-    }
+    .envelope-wrap.opened .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+    .envelope-wrap.opened .letter-sheet { transform: translateY(145px) scale(1.05); z-index: 6; }
 
     .tap-caption {
       font-size: clamp(15px, 3.6vw, 19px);
       font-weight: 700;
       color: #fecdd3;
-      text-shadow: 0 0 16px rgba(251, 113, 133, 0.45);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
       transition: opacity 0.4s ease;
     }
 
-    /* الكلام النهائي بعد فتح الخطاب */
+    /* الكلام النهائي */
     #love-reveal {
       position: fixed;
       inset: 0;
@@ -308,10 +302,7 @@
       z-index: 20;
     }
 
-    #love-reveal.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    #love-reveal.show { opacity: 1; transform: translateY(0) scale(1); }
 
     .typewriter {
       font-size: clamp(38px, 8.8vw, 78px);
@@ -319,7 +310,7 @@
       background: linear-gradient(90deg, #fff 0%, #ffe4e6 45%, #fb7185 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 26px rgba(251, 113, 133, 0.55));
+      filter: drop-shadow(0 0 26px rgba(251, 113, 133, 0.65));
       min-height: 1.2em;
     }
 
@@ -332,19 +323,14 @@
       vertical-align: -0.08em;
       animation: blink 0.9s steps(1) infinite;
     }
-
     @keyframes blink { 50% { opacity: 0; } }
 
-    .subtitle {
-      margin-top: 12px;
-      font-size: clamp(13px, 2.8vw, 16px);
-      color: rgba(255, 255, 255, 0.72);
-    }
+    .subtitle { margin-top: 12px; font-size: clamp(13px, 2.8vw, 16px); color: rgba(255, 255, 255, 0.8); }
 
-    /* القطة البيضاء في الجنب */
+    /* القطة البيضاء */
     #cat-actor {
       position: fixed;
-      bottom: 22px;
+      bottom: 102px;
       right: -180px;
       z-index: 45;
       display: flex;
@@ -354,11 +340,8 @@
       transition: right 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
-    #cat-actor.walk-center { right: calc(50% - 62px); }
-    #cat-actor.sit-side {
-      right: 22px;
-      transition: right 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    #cat-actor.walk-center { right: calc(50% - 58px); }
+    #cat-actor.sit-side { right: 20px; transition: right 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
     #cat-bubble {
       margin-bottom: 6px;
@@ -369,7 +352,6 @@
       font-size: 14px;
       font-weight: 800;
       white-space: nowrap;
-      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.35);
       opacity: 0;
       transform: translateY(10px) scale(0.85);
       pointer-events: none;
@@ -378,12 +360,7 @@
 
     #cat-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
 
-    .cat-svg {
-      width: 118px;
-      height: 118px;
-      filter: drop-shadow(0 8px 20px rgba(255, 255, 255, 0.25));
-    }
-
+    .cat-svg { width: 112px; height: 112px; filter: drop-shadow(0 8px 20px rgba(255, 255, 255, 0.25)); }
     .cat-tail { transform-origin: 85px 86px; animation: wagTail 1.8s ease-in-out infinite alternate; }
     @keyframes wagTail { from { transform: rotate(-10deg); } to { transform: rotate(16deg); } }
 
@@ -397,7 +374,7 @@
     #cat-actor.is-playing .cat-paw { transform-origin: 40px 68px; animation: wavePaw 0.35s ease-in-out 5 alternate; }
     @keyframes wavePaw { 0% { transform: rotate(0deg) translateY(0); } 100% { transform: rotate(-42deg) translateY(-10px); } }
 
-    .cat-hint { font-size: 11px; color: rgba(255, 255, 255, 0.72); opacity: 0; transition: opacity 0.4s ease; }
+    .cat-hint { font-size: 11px; color: rgba(255, 255, 255, 0.75); opacity: 0; transition: opacity 0.4s ease; }
     #cat-actor.sit-side .cat-hint { opacity: 1; }
 
     .pop-heart {
@@ -414,15 +391,15 @@
 
     .hud {
       position: fixed;
-      bottom: 18px;
-      left: 18px;
+      bottom: 102px;
+      left: 16px;
       z-index: 60;
       display: none;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(10px);
     }
@@ -431,7 +408,7 @@
       background: transparent;
       border: 0;
       color: #fff;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       padding: 4px 8px;
       border-radius: 999px;
@@ -447,7 +424,7 @@
     <button id="enter-btn" type="button">تشغيل الصوت والدخول</button>
   </div>
 
-  <div id="intro-banner">الصفحة دي معمولة عشان حبيب عيوني 💖</div>
+  <div id="intro-banner">الصفحة دي معمولة مخصوص عشان حبيب عيوني 💖</div>
 
   <!-- قمر الأمنيات ثابت ولا يختفي -->
   <div id="moon-widget" role="button" tabindex="0" aria-label="قمر الأمنيات">
@@ -510,8 +487,11 @@
     <div class="cat-hint">اضغطي عليا</div>
   </div>
 
+  <div class="code-strip" id="code-strip"></div>
+
   <div class="hud" id="hud">
-    <button id="toggle-audio" type="button">🔊 الصوت شغال</button>
+    <button id="toggle-audio" type="button">🔊 الصوت</button>
+    <button id="toggle-code" type="button">{ } الكود</button>
     <button id="replay-btn" type="button">↻ إعادة</button>
   </div>
 
@@ -520,6 +500,7 @@
   <script>
     const canvas = document.getElementById('fx-canvas');
     const ctx = canvas.getContext('2d');
+    const codeStrip = document.getElementById('code-strip');
     const gate = document.getElementById('splash-gate');
     const enterBtn = document.getElementById('enter-btn');
     const introBanner = document.getElementById('intro-banner');
@@ -534,6 +515,7 @@
     const catBubble = document.getElementById('cat-bubble');
     const hud = document.getElementById('hud');
     const toggleAudio = document.getElementById('toggle-audio');
+    const toggleCode = document.getElementById('toggle-code');
     const replayBtn = document.getElementById('replay-btn');
     const audio = document.getElementById('intro-audio');
 
@@ -548,7 +530,7 @@
     let wishIdx = 0;
     let letterOpened = false;
     let entered = false;
-    let constellationProgress = 0;
+    let t0 = performance.now();
     let typeTimer = null;
     let catTimer = null;
     let playTimer = null;
@@ -560,22 +542,82 @@
       h = canvas.height = window.innerHeight;
     });
 
-    const stars = Array.from({ length: 95 }, () => ({
+    // كود سفلي خفيف مستوحى من الفيديو
+    const codeLines = [
+      'diamondart.dev ♥  # dedicated to sira',
+      'def petal_shape(u, v): width = 0.75 * (1.0 - 0.48 * u * u)',
+      'def build_flower(spec, rng, detail=1.0, bloom=1.0):',
+      'for petal in bouquet: draw_petal(petal, bloom_factor)',
+      'moon_glow = radial_gradient(sky, center=(0.42, 0.34))'
+    ];
+    let codePos = 0;
+    setInterval(() => {
+      codePos = (codePos + 1) % codeLines.length;
+      const out = [];
+      for (let i = 0; i < 4; i++) out.push(codeLines[(codePos + i) % codeLines.length]);
+      codeStrip.textContent = out.join('\n');
+    }, 320);
+
+    const stars = Array.from({ length: 85 }, () => ({
       x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.8 + 0.5,
+      y: Math.random() * h * 0.85,
+      r: Math.random() * 1.6 + 0.4,
       a: Math.random(),
       s: Math.random() * 0.02 + 0.005
     }));
+
+    const petals = Array.from({ length: 24 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: -0.00035 - Math.random() * 0.0004,
+      vy: 0.0007 + Math.random() * 0.001,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.035,
+      s: 3.5 + Math.random() * 4.5
+    }));
+
+    const flowers = [
+      [-46, -16, 1.0], [36, -24, 0.95], [-10, -46, 1.08], [64, 8, 0.9],
+      [-70, 12, 0.92], [6, -12, 1.02], [22, 24, 0.94], [-36, 26, 0.96]
+    ];
+
+    function drawBackdropMoon(cx, cy, r) {
+      const g = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
+      g.addColorStop(0, 'rgba(226, 218, 212, 0.42)');
+      g.addColorStop(0.65, 'rgba(120, 113, 108, 0.26)');
+      g.addColorStop(1, 'rgba(28, 25, 23, 0.08)');
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFlower(x, y, scale, bloom) {
+      for (let i = 0; i < 6; i++) {
+        const ang = (Math.PI * 2 * i) / 6 + bloom * 0.2;
+        const dist = (10 + (i % 2) * 4) * scale * bloom;
+        ctx.save();
+        ctx.translate(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist * 0.75);
+        ctx.rotate(ang);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 207, 232, 0.55)' : 'rgba(244, 114, 182, 0.45)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 10 * scale * bloom, 5.8 * scale * bloom, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(x, y, 3.8 * scale, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.7)';
+      ctx.fill();
+    }
 
     function heartPoint(t, scale) {
       const x = 16 * Math.pow(Math.sin(t), 3);
       const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
       return { x: x * scale, y: y * scale };
     }
-
-    // نقاط كوكبة القلب في السماء
-    const constellationPts = Array.from({ length: 28 }, (_, i) => (Math.PI * 2 * i) / 28);
 
     const particles = [];
     function launchHeartFirework(cx, cy, scale = 7) {
@@ -587,208 +629,70 @@
           x: cx, y: cy,
           vx: hp.x * 0.06 + (Math.random() - 0.5) * 0.7,
           vy: hp.y * 0.06 + (Math.random() - 0.5) * 0.7,
-          life: 1,
-          decay: Math.random() * 0.014 + 0.012,
+          life: 1, decay: Math.random() * 0.014 + 0.012,
           size: Math.random() * 3 + 2,
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
     }
 
-    function animate() {
-      ctx.fillStyle = 'rgba(5, 7, 17, 0.24)';
+    function animate(now) {
+      const elapsed = entered ? (now - t0) / 1000 : 0;
+      const bloom = Math.min(1, Math.max(0.12, (elapsed - 0.6) / 4.2));
+      const stemGrow = Math.min(1, elapsed / 2.0);
+
+      ctx.fillStyle = 'rgba(5, 6, 11, 0.25)';
       ctx.fillRect(0, 0, w, h);
 
-      // نجوم الخلفية
+      // نجوم
       for (const st of stars) {
         st.a += st.s;
-        const alpha = 0.35 + Math.sin(st.a) * 0.45;
+        const alpha = 0.25 + Math.sin(st.a) * 0.4;
         ctx.fillStyle = `rgba(255,255,255,${alpha})`;
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // رسم كوكبة النجوم على شكل قلب تدريجياً بعد الدخول
+      // قمر وبوكيه ورد مستوحى من الفيديو في الخلفية
+      const moonR = Math.min(w, h) * 0.17;
+      drawBackdropMoon(w * 0.46, h * 0.34, moonR);
+
+      const bx = w * 0.56;
+      const by = h * 0.52;
+      const sc = Math.min(w, h) / 430;
+
+      ctx.strokeStyle = 'rgba(214, 180, 165, 0.35)';
+      ctx.lineWidth = 1.6;
+      for (const [fx, fy] of flowers) {
+        ctx.beginPath();
+        ctx.moveTo(bx + 14 * sc, by + 110 * sc * stemGrow);
+        ctx.quadraticCurveTo(bx + fx * 0.4 * sc, by + 48 * sc, bx + fx * sc, by + fy * sc);
+        ctx.stroke();
+      }
       if (entered) {
-        constellationProgress = Math.min(1, constellationProgress + 0.004);
-        const count = Math.floor(constellationProgress * constellationPts.length);
-        const cx = w / 2;
-        const cy = h * 0.44;
-        const sc = Math.min(w, h) * 0.0135;
-
-        if (count > 1) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(254, 205, 211, 0.32)';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          for (let i = 0; i < count; i++) {
-            const p = heartPoint(constellationPts[i], sc);
-            if (i === 0) ctx.moveTo(cx + p.x, cy + p.y);
-            else ctx.lineTo(cx + p.x, cy + p.y);
-          }
-          ctx.stroke();
-
-          for (let i = 0; i < count; i++) {
-            const p = heartPoint(constellationPts[i], sc);
-            ctx.fillStyle = '#fff1f2';
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = '#fb7185';
-            ctx.beginPath();
-            ctx.arc(cx + p.x, cy + p.y, 2.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
+        for (const [fx, fy, fs] of flowers) {
+          drawFlower(bx + fx * sc, by + fy * sc, fs * sc, bloom);
         }
       }
 
-      // الألعاب النارية
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx; p.y += p.vy;
-        p.vx *= 0.97; p.vy *= 0.97;
-        p.life -= p.decay;
-        if (p.life <= 0) { particles.splice(i, 1); continue; }
+      // بتلات متساقطة
+      for (const p of petals) {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        if (p.y > 0.92 || p.x < -0.05) {
+          p.x = 0.35 + Math.random() * 0.65;
+          p.y = -0.04;
+        }
         ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.fillStyle = p.color;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = p.color;
+        ctx.translate(p.x * w, p.y * h);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = 'rgba(251, 207, 232, 0.55)';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      requestAnimationFrame(animate);
-    }
-    animate();
-
-    function typeMessage(text = 'بحبك يا سيرا ❤️') {
-      clearInterval(typeTimer);
-      typedEl.textContent = '';
-      let idx = 0;
-      typeTimer = setInterval(() => {
-        typedEl.textContent += text[idx];
-        idx++;
-        if (idx >= text.length) {
-          clearInterval(typeTimer);
-          launchHeartFirework(w / 2, h / 2 - 10, Math.min(w, h) * 0.017);
-        }
-      }, 115);
-    }
-
-    function runSequence() {
-      entered = true;
-      catActor.classList.add('is-walking', 'walk-center');
-
-      setTimeout(() => {
-        catActor.classList.remove('is-walking');
-        introBanner.classList.add('show');
-      }, 2200);
-
-      setTimeout(() => {
-        introBanner.classList.remove('show');
-        catActor.classList.remove('walk-center');
-        catActor.classList.add('is-walking', 'sit-side');
-      }, 5000);
-
-      setTimeout(() => {
-        catActor.classList.remove('is-walking');
-        moonWidget.classList.add('show');
-        envelopeOuter.classList.add('show');
-      }, 6600);
-    }
-
-    enterBtn.addEventListener('click', () => {
-      audio.play().catch(() => {});
-      gate.classList.add('hidden');
-      setTimeout(() => {
-        gate.style.display = 'none';
-        hud.style.display = 'flex';
-        runSequence();
-      }, 450);
-    });
-
-    catActor.addEventListener('click', (e) => {
-      e.stopPropagation();
-      catActor.classList.remove('is-playing');
-      void catActor.offsetWidth;
-      catActor.classList.add('is-playing');
-
-      clearTimeout(playTimer);
-      playTimer = setTimeout(() => catActor.classList.remove('is-playing'), 1800);
-
-      catBubble.classList.add('show');
-      clearTimeout(catTimer);
-      catTimer = setTimeout(() => catBubble.classList.remove('show'), 2800);
-
-      const rect = catActor.getBoundingClientRect();
-      for (let i = 0; i < 6; i++) {
-        const hEl = document.createElement('div');
-        hEl.className = 'pop-heart';
-        hEl.textContent = ['❤️', '💖', '💕'][i % 3];
-        hEl.style.left = (rect.left + rect.width / 2) + 'px';
-        hEl.style.top = (rect.top + 35) + 'px';
-        hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
-        document.body.appendChild(hEl);
-        setTimeout(() => hEl.remove(), 1100);
-      }
-    });
-
-    moonWidget.addEventListener('click', (e) => {
-      e.stopPropagation();
-      wishBubble.textContent = wishes[wishIdx];
-      wishBubble.classList.add('show');
-      wishIdx = (wishIdx + 1) % wishes.length;
-    });
-
-    envelope.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (letterOpened) return;
-      letterOpened = true;
-      envelope.classList.add('opened');
-      tapCaption.style.opacity = '0';
-
-      setTimeout(() => {
-        envelopeOuter.style.opacity = '0';
-        envelopeOuter.style.pointerEvents = 'none';
-      }, 1050);
-
-      setTimeout(() => {
-        loveReveal.classList.add('show');
-        typeMessage();
-      }, 1450);
-    });
-
-    toggleAudio.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (audio.paused) {
-        audio.play().catch(() => {});
-        toggleAudio.textContent = '🔊 الصوت شغال';
-      } else {
-        audio.pause();
-        toggleAudio.textContent = '🔇 الصوت مكتوم';
-      }
-    });
-
-    replayBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      clearInterval(typeTimer);
-      typedEl.textContent = '';
-      loveReveal.classList.remove('show');
-      letterOpened = false;
-
-      envelope.classList.remove('opened');
-      tapCaption.style.opacity = '1';
-      envelopeOuter.style.opacity = '1';
-      envelopeOuter.style.pointerEvents = 'auto';
-    });
-
-    window.addEventListener('pointerdown', (e) => {
-      if (!letterOpened || e.target.closest('#hud') || e.target.closest('#cat-actor') || e.target.closest('#moon-widget')) return;
-      launchHeartFirework(e.clientX, e.clientY, 5.5);
-    });
-  </script>
-</body>
-</html>
+      // ألعاب نارية
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles
