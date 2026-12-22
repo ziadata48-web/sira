@@ -11,12 +11,13 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background: #05060b;
+      background: radial-gradient(circle at 25% 20%, #2a1746 0%, #161b38 45%, #0c1021 100%);
       color: #fff;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow: hidden;
       user-select: none;
     }
+
     canvas#fx-canvas {
       position: fixed;
       inset: 0;
@@ -25,6 +26,8 @@
       z-index: 1;
       pointer-events: none;
     }
+
+    /* شاشة الدخول */
     #splash-gate {
       position: fixed;
       inset: 0;
@@ -34,18 +37,16 @@
       align-items: center;
       justify-content: center;
       gap: 18px;
-      background: radial-gradient(circle at center, #1e1b4b, #050711);
+      background: radial-gradient(circle at center, rgba(44, 24, 72, 0.96), rgba(12, 16, 33, 0.98));
       transition: opacity 0.4s ease;
     }
-    #splash-gate.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
+    #splash-gate.hidden { opacity: 0; pointer-events: none; }
     #splash-gate h2 {
       margin: 0;
-      font-size: 40px;
-      color: #fecdd3;
+      font-size: 42px;
+      color: #ffe4e6;
       letter-spacing: 2px;
+      text-shadow: 0 0 24px rgba(251, 113, 133, 0.55);
     }
     #enter-btn {
       padding: 14px 36px;
@@ -57,31 +58,33 @@
       cursor: pointer;
       touch-action: manipulation;
       background: linear-gradient(135deg, #fb7185, #e11d48);
-      box-shadow: 0 10px 30px rgba(225, 29, 72, 0.45);
+      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.45);
     }
+
+    /* الجملة الترحيبية */
     #intro-banner {
       position: fixed;
       top: 22px;
       left: 50%;
       transform: translate(-50%, -140px);
       z-index: 40;
-      padding: 11px 22px;
+      padding: 11px 24px;
       max-width: 92vw;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(254, 205, 211, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(254, 205, 211, 0.45);
+      backdrop-filter: blur(10px);
       font-size: clamp(13px, 3.6vw, 20px);
       font-weight: 700;
       color: #ffe4e6;
       text-align: center;
       opacity: 0;
-      transition: transform 0.8s ease, opacity 0.8s ease;
+      transition: transform 0.85s ease, opacity 0.85s ease;
       pointer-events: none;
     }
-    #intro-banner.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
+    #intro-banner.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* قمر الأمنيات */
     #moon-widget {
       position: fixed;
       top: 0;
@@ -95,16 +98,13 @@
       opacity: 0;
       transition: transform 0.9s ease, opacity 0.8s ease;
     }
-    #moon-widget.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
+    #moon-widget.show { transform: translateY(0); opacity: 1; }
     .moon-hang {
       display: flex;
       flex-direction: column;
       align-items: center;
       transform-origin: top center;
-      animation: swayMoon 4s ease-in-out infinite alternate;
+      animation: swayMoon 4.2s ease-in-out infinite alternate;
     }
     @keyframes swayMoon {
       from { transform: rotate(-4deg); }
@@ -115,15 +115,15 @@
       height: 44px;
       background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(253,224,71,0.85));
     }
-    .moon-icon { font-size: 62px; line-height: 1; }
-    .moon-label { font-size: 12px; font-weight: 700; color: #fef08a; margin-top: 4px; }
+    .moon-icon { font-size: 64px; line-height: 1; filter: drop-shadow(0 0 22px rgba(253,224,71,0.55)); }
+    .moon-label { font-size: 12.5px; font-weight: 700; color: #fef08a; margin-top: 4px; }
     #wish-bubble {
       margin-top: 8px;
-      max-width: 200px;
+      max-width: 210px;
       padding: 8px 12px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(253, 224, 71, 0.4);
+      background: rgba(20, 18, 42, 0.88);
+      border: 1px solid rgba(253, 224, 71, 0.45);
       font-size: 12.5px;
       text-align: center;
       opacity: 0;
@@ -131,6 +131,8 @@
       pointer-events: none;
     }
     #wish-bubble.show { opacity: 1; }
+
+    /* الخطاب */
     #envelope-wrap-outer {
       position: fixed;
       inset: 0;
@@ -141,7 +143,7 @@
       gap: 14px;
       z-index: 15;
       opacity: 0;
-      transform: translateY(-40px) scale(0.92);
+      transform: translateY(-30px) scale(0.94);
       transition: transform 0.9s ease, opacity 0.8s ease;
       pointer-events: none;
     }
@@ -152,8 +154,8 @@
     }
     .envelope-wrap {
       position: relative;
-      width: min(270px, 76vw);
-      height: 175px;
+      width: min(275px, 76vw);
+      height: 178px;
       cursor: pointer;
       perspective: 900px;
     }
@@ -166,10 +168,8 @@
     }
     .letter-sheet {
       position: absolute;
-      left: 7%;
-      right: 7%;
-      bottom: 10px;
-      height: 142px;
+      left: 7%; right: 7%; bottom: 10px;
+      height: 144px;
       border-radius: 12px;
       background: #fff1f2;
       color: #881337;
@@ -192,7 +192,7 @@
     .envelope-flap {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 104px;
+      height: 106px;
       background: linear-gradient(180deg, #fda4af, #f43f5e);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
@@ -201,8 +201,10 @@
       pointer-events: none;
     }
     .envelope-wrap.opened .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-    .envelope-wrap.opened .letter-sheet { transform: translateY(135px) scale(1.04); z-index: 6; }
-    .tap-caption { font-size: 16px; font-weight: 700; color: #fecdd3; }
+    .envelope-wrap.opened .letter-sheet { transform: translateY(138px) scale(1.04); z-index: 6; }
+    .tap-caption { font-size: 16px; font-weight: 700; color: #ffe4e6; text-shadow: 0 2px 14px rgba(0,0,0,0.45); }
+
+    /* الكلام النهائي */
     #love-reveal {
       position: fixed;
       inset: 0;
@@ -218,15 +220,17 @@
     }
     #love-reveal.show { opacity: 1; }
     .typewriter {
-      font-size: clamp(36px, 8.5vw, 72px);
+      font-size: clamp(36px, 8.5vw, 74px);
       font-weight: 900;
-      color: #ffe4e6;
-      text-shadow: 0 0 24px rgba(251, 113, 133, 0.7);
+      color: #fff1f2;
+      text-shadow: 0 0 26px rgba(251, 113, 133, 0.75);
     }
+
+    /* القطة البيضاء المحسّنة */
     #cat-actor {
       position: fixed;
-      bottom: 84px;
-      right: -160px;
+      bottom: 22px;
+      right: -170px;
       z-index: 45;
       display: flex;
       flex-direction: column;
@@ -234,60 +238,66 @@
       cursor: pointer;
       transition: right 2s ease;
     }
-    #cat-actor.walk-center { right: calc(50% - 56px); }
-    #cat-actor.sit-side { right: 16px; transition: right 1.5s ease; }
+    #cat-actor.walk-center { right: calc(50% - 66px); }
+    #cat-actor.sit-side { right: 18px; transition: right 1.5s ease; }
     #cat-bubble {
-      margin-bottom: 4px;
-      padding: 6px 12px;
-      border-radius: 14px;
+      margin-bottom: 6px;
+      padding: 7px 14px;
+      border-radius: 16px 16px 4px 16px;
       background: #fff1f2;
       color: #9f1239;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
+      white-space: nowrap;
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
       pointer-events: none;
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.35);
     }
-    #cat-bubble.show { opacity: 1; }
-    .cat-svg { width: 108px; height: 108px; }
-    .cat-tail { transform-origin: 85px 86px; animation: wagTail 1.8s ease-in-out infinite alternate; }
-    @keyframes wagTail { from { transform: rotate(-10deg); } to { transform: rotate(16deg); } }
-    #cat-actor.is-playing .cat-paw { transform-origin: 40px 68px; animation: wavePaw 0.35s ease-in-out 5 alternate; }
-    @keyframes wavePaw { from { transform: rotate(0deg); } to { transform: rotate(-42deg) translateY(-10px); } }
-    .code-strip {
+    #cat-bubble.show { opacity: 1; transform: translateY(0); }
+    .cat-svg {
+      width: 132px;
+      height: 132px;
+      filter: drop-shadow(0 10px 24px rgba(255, 241, 242, 0.35));
+    }
+    .cat-tail { transform-origin: 92px 86px; animation: wagTail 2s ease-in-out infinite alternate; }
+    @keyframes wagTail { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+    .cat-ear-l { transform-origin: 42px 34px; animation: earTwitch 4.5s ease-in-out infinite; }
+    @keyframes earTwitch { 0%, 92%, 100% { transform: rotate(0deg); } 96% { transform: rotate(-7deg); } }
+    #cat-actor.is-playing .cat-paw { transform-origin: 44px 72px; animation: wavePaw 0.32s ease-in-out 6 alternate; }
+    @keyframes wavePaw { from { transform: rotate(0deg); } to { transform: rotate(-48deg) translateY(-12px); } }
+
+    .pop-heart {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
-      height: 74px;
-      z-index: 5;
-      background: rgba(6, 7, 13, 0.8);
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding: 6px 12px;
-      font-family: monospace;
-      font-size: 11px;
-      color: rgba(203,213,225,0.65);
-      direction: ltr;
-      text-align: left;
-      overflow: hidden;
-      white-space: pre;
       pointer-events: none;
+      z-index: 50;
+      font-size: 20px;
+      animation: popUp 1.1s ease-out forwards;
     }
-    .code-strip.hidden { display: none; }
+    @keyframes popUp {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.75); }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), -85px) scale(1.25); }
+    }
+
     .hud {
       position: fixed;
-      bottom: 84px; left: 12px;
+      bottom: 22px;
+      left: 16px;
       z-index: 60;
       display: none;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(15,23,42,0.85);
-      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(20, 18, 42, 0.82);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
     }
     .hud button {
       background: transparent;
       border: 0;
       color: #fff;
-      font-size: 12px;
+      font-size: 12.5px;
       cursor: pointer;
       padding: 4px 8px;
     }
@@ -331,31 +341,58 @@
 
   <div id="cat-actor">
     <div id="cat-bubble">بحبك وبموت فيكي ❤️</div>
-    <svg class="cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-      <path class="cat-tail" d="M84 86 Q108 78 104 56 Q102 48 96 52" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-      <ellipse cx="46" cy="96" rx="8" ry="12" fill="#f8fafc"/>
-      <ellipse cx="70" cy="96" rx="8" ry="12" fill="#f8fafc"/>
-      <ellipse cx="60" cy="78" rx="28" ry="22" fill="#fff"/>
+    <svg class="cat-svg" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="furGrad" cx="40%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="75%" stop-color="#fff1f2"/>
+          <stop offset="100%" stop-color="#fecdd3"/>
+        </radialGradient>
+      </defs>
+      <!-- الذيل -->
+      <path class="cat-tail" d="M90 92 Q118 82 114 55 Q111 45 103 50" fill="none" stroke="url(#furGrad)" stroke-width="9" stroke-linecap="round"/>
+      <!-- الجسم -->
+      <ellipse cx="66" cy="86" rx="31" ry="24" fill="url(#furGrad)"/>
+      <!-- الرجلين -->
+      <ellipse cx="50" cy="106" rx="9" ry="11" fill="#fff1f2"/>
+      <ellipse cx="76" cy="106" rx="9" ry="11" fill="#fff1f2"/>
+      <!-- طوق وردي صغير -->
+      <path d="M44 68 Q62 76 78 68" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="61" cy="73" r="4" fill="#fde047"/>
+      <!-- الإيد اللي بتلعب -->
       <g class="cat-paw">
-        <ellipse cx="36" cy="74" rx="9" ry="7" fill="#fff" stroke="#ffe4e6" stroke-width="1"/>
-        <circle cx="32" cy="74" r="2.2" fill="#fda4af"/>
+        <ellipse cx="42" cy="80" rx="10" ry="7.5" fill="#ffffff" stroke="#fda4af" stroke-width="1"/>
+        <circle cx="37" cy="80" r="2.2" fill="#fb7185"/>
       </g>
-      <circle cx="54" cy="48" r="22" fill="#fff"/>
-      <polygon points="36,36 33,18 49,29" fill="#fff"/>
-      <polygon points="37,33 36,22 46,30" fill="#fda4af"/>
-      <polygon points="62,29 73,17 72,38" fill="#fff"/>
-      <polygon points="64,30 71,22 70,35" fill="#fda4af"/>
-      <circle cx="46" cy="47" r="3.4" fill="#1e293b"/>
-      <circle cx="62" cy="47" r="3.4" fill="#1e293b"/>
-      <polygon points="54,51 51,54 57,54" fill="#fb7185"/>
+      <!-- الرأس -->
+      <circle cx="60" cy="52" r="24" fill="url(#furGrad)"/>
+      <!-- الأذنين -->
+      <g class="cat-ear-l">
+        <polygon points="40,39 36,16 54,30" fill="#ffffff"/>
+        <polygon points="41,36 39,21 51,31" fill="#fda4af"/>
+      </g>
+      <polygon points="69,30 84,15 82,40" fill="#ffffff"/>
+      <polygon points="71,31 81,21 79,37" fill="#fda4af"/>
+      <!-- العيون -->
+      <ellipse cx="51" cy="51" rx="4.2" ry="5" fill="#1e1b4b"/>
+      <circle cx="52.6" cy="49" r="1.6" fill="#ffffff"/>
+      <ellipse cx="69" cy="51" rx="4.2" ry="5" fill="#1e1b4b"/>
+      <circle cx="70.6" cy="49" r="1.6" fill="#ffffff"/>
+      <!-- الخدود والأنف -->
+      <ellipse cx="44" cy="59" rx="5" ry="2.8" fill="#fda4af" opacity="0.65"/>
+      <ellipse cx="76" cy="59" rx="5" ry="2.8" fill="#fda4af" opacity="0.65"/>
+      <polygon points="60,55 56.5,59 63.5,59" fill="#fb7185"/>
+      <path d="M56 61.5 Q60 65 64 61.5" fill="none" stroke="#9f1239" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- الشوارب -->
+      <line x1="34" y1="55" x2="45" y2="57" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
+      <line x1="34" y1="61" x2="45" y2="60" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
+      <line x1="75" y1="57" x2="86" y2="55" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
+      <line x1="75" y1="60" x2="86" y2="61" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
     </svg>
   </div>
 
-  <div class="code-strip" id="code-strip"></div>
-
   <div class="hud" id="hud">
     <button id="toggle-audio" type="button">🔊 الصوت</button>
-    <button id="toggle-code" type="button">{ } الكود</button>
     <button id="replay-btn" type="button">↻ إعادة</button>
   </div>
 
@@ -377,11 +414,9 @@
       var catActor = document.getElementById('cat-actor');
       var catBubble = document.getElementById('cat-bubble');
       var hud = document.getElementById('hud');
-      var codeStrip = document.getElementById('code-strip');
       var audio = document.getElementById('intro-audio');
 
       var w = 0, h = 0;
-      var sandGrains = [];
       var entered = false;
       var letterOpened = false;
       var t0 = Date.now();
@@ -393,77 +428,167 @@
         'وجودك لوحده بيخلي الدنيا أهون وأجمل'
       ];
 
+      var stars = [];
+      var heartGrains = [];
+      var phraseGrains = [];
+      var phraseCycleStart = 0;
+      var PHRASE_INTERVAL = 5000; // كل 5 ثواني
+
       function isInsideHeart(x, y) {
         var a = x * x + y * y - 1;
         return a * a * a - x * x * y * y * y <= 0;
       }
 
-      function buildSandHeartTargets() {
+      function buildStars() {
+        stars = [];
+        for (var i = 0; i < 85; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.6 + 0.4,
+            p: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      // قلب كبير وممتلئ من جوه وشفاف سنة
+      function buildHeartGrains() {
         var cx = w * 0.5;
-        var cy = h * 0.42;
-        var scale = Math.min(w, h) * 0.145;
-        var palette = ['#ffe4e6', '#fda4af', '#fb7185', '#f472b6', '#fde68a'];
-        var targetCount = 420;
+        var cy = h * 0.44;
+        var scale = Math.min(w, h) * 0.24;
+        var colors = ['#ffe4e6', '#fda4af', '#fb7185', '#f472b6', '#fce7f3'];
         var list = [];
+        var count = 560;
         var tries = 0;
-        while (list.length < targetCount && tries < 6000) {
+        while (list.length < count && tries < 12000) {
           tries++;
           var nx = Math.random() * 2.4 - 1.2;
           var ny = -(Math.random() * 2.2 - 1.0);
           if (!isInsideHeart(nx, ny)) continue;
           list.push({
-            x: cx + (Math.random() - 0.5) * Math.min(w * 0.5, 220),
-            y: -20 - Math.random() * (h * 0.35),
+            x: cx + (Math.random() - 0.5) * w * 0.7,
+            y: -25 - Math.random() * h * 0.45,
             tx: cx + nx * scale,
             ty: cy + ny * scale,
             delay: Math.random() * 1.8,
-            speed: 0.02 + Math.random() * 0.025,
-            size: 1.3 + Math.random() * 1.8,
-            color: palette[Math.floor(Math.random() * palette.length)]
+            speed: 0.018 + Math.random() * 0.022,
+            size: 1.4 + Math.random() * 2.2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 0.28 + Math.random() * 0.28 // شفاف سنة
           });
         }
-        sandGrains = list;
+        heartGrains = list;
+      }
+
+      // جملة "انتي اغلي حاجه عندي" تتحول لذرات تراب تنزل وتتجمع كل 5 ثواني
+      function buildPhraseGrains() {
+        var off = document.createElement('canvas');
+        var octx = off.getContext('2d');
+        off.width = Math.min(w * 0.92, 680);
+        off.height = 120;
+        var fontSize = Math.max(24, Math.min(48, Math.floor(off.width / 12)));
+        octx.clearRect(0, 0, off.width, off.height);
+        octx.fillStyle = '#fff';
+        octx.font = '800 ' + fontSize + 'px "Segoe UI", Tahoma, sans-serif';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillText('انتي اغلي حاجه عندي', off.width / 2, off.height / 2);
+
+        var data = octx.getImageData(0, 0, off.width, off.height).data;
+        var pts = [];
+        var step = 5;
+        for (var y = 0; y < off.height; y += step) {
+          for (var x = 0; x < off.width; x += step) {
+            if (data[(y * off.width + x) * 4 + 3] > 128) {
+              pts.push({ x: x, y: y });
+            }
+          }
+        }
+
+        var startX = (w - off.width) / 2;
+        var startY = h * 0.16;
+        var palette = ['#fff1f2', '#fecdd3', '#fda4af', '#fde68a'];
+        phraseGrains = pts.map(function (p) {
+          return {
+            x: startX + p.x + (Math.random() - 0.5) * 90,
+            y: -20 - Math.random() * 140,
+            tx: startX + p.x,
+            ty: startY + p.y,
+            size: 1.5 + Math.random() * 1.4,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            delay: Math.random() * 0.65
+          };
+        });
       }
 
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
-        buildSandHeartTargets();
+        buildStars();
+        buildHeartGrains();
+        buildPhraseGrains();
       }
       resize();
       window.addEventListener('resize', resize);
 
-      var codeLines = [
-        'diamondart.dev  # dedicated to sira',
-        'sand_heart = fill_heart_points(density=420)',
-        'for grain in sand_heart: grain.fall_and_settle()'
-      ];
-      var codeIdx = 0;
-      setInterval(function () {
-        codeIdx = (codeIdx + 1) % codeLines.length;
-        codeStrip.textContent = codeLines[codeIdx] + '\n' + codeLines[(codeIdx + 1) % codeLines.length] + '\n' + codeLines[(codeIdx + 2) % codeLines.length];
-      }, 450);
-
-      function draw() {
+      function draw(now) {
         var elapsed = (Date.now() - t0) / 1000;
-        ctx.fillStyle = 'rgba(5, 6, 11, 0.25)';
-        ctx.fillRect(0, 0, w, h);
+        ctx.clearRect(0, 0, w, h);
+
+        // نجوم ناعمة
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          var a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(elapsed * 2 + s.p));
+          ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         if (entered && !letterOpened) {
-          for (var i = 0; i < sandGrains.length; i++) {
-            var g = sandGrains[i];
+          // قلب رملي كبير وشفاف سنة
+          for (var j = 0; j < heartGrains.length; j++) {
+            var g = heartGrains[j];
             if (elapsed < g.delay) continue;
             g.x += (g.tx - g.x) * g.speed;
             g.y += (g.ty - g.y) * g.speed;
+            ctx.save();
+            ctx.globalAlpha = g.alpha;
             ctx.fillStyle = g.color;
             ctx.beginPath();
             ctx.arc(g.x, g.y, g.size, 0, Math.PI * 2);
             ctx.fill();
+            ctx.restore();
+          }
+
+          // دورة كل 5 ثواني لجملة "انتي اغلي حاجه عندي" بالتراب
+          var cycleAge = now - phraseCycleStart;
+          if (cycleAge >= PHRASE_INTERVAL) {
+            phraseCycleStart = now;
+            cycleAge = 0;
+            buildPhraseGrains();
+          }
+          var pElapsed = cycleAge / 1000;
+          var scatter = pElapsed > 3.6 ? (pElapsed - 3.6) * 2.2 : 0;
+
+          for (var k = 0; k < phraseGrains.length; k++) {
+            var pg = phraseGrains[k];
+            if (pElapsed < pg.delay) continue;
+            pg.x += (pg.tx - pg.x) * 0.065 + (Math.random() - 0.5) * scatter;
+            pg.y += (pg.ty - pg.y) * 0.065 + scatter * 0.9;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, 1 - scatter * 0.45);
+            ctx.fillStyle = pg.color;
+            ctx.beginPath();
+            ctx.arc(pg.x, pg.y, pg.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
           }
         }
+
         requestAnimationFrame(draw);
       }
-      draw();
+      requestAnimationFrame(draw);
 
       function runSequence() {
         catActor.classList.add('walk-center');
@@ -483,6 +608,9 @@
         if (entered) return;
         entered = true;
         t0 = Date.now();
+        phraseCycleStart = performance.now();
+        buildHeartGrains();
+        buildPhraseGrains();
         try { audio.play(); } catch (e) {}
         gate.classList.add('hidden');
         hud.style.display = 'flex';
@@ -495,7 +623,19 @@
         void catActor.offsetWidth;
         catActor.classList.add('is-playing');
         catBubble.classList.add('show');
-        setTimeout(function () { catBubble.classList.remove('show'); }, 2500);
+        setTimeout(function () { catBubble.classList.remove('show'); }, 2600);
+
+        var rect = catActor.getBoundingClientRect();
+        for (var i = 0; i < 6; i++) {
+          var hEl = document.createElement('div');
+          hEl.className = 'pop-heart';
+          hEl.textContent = ['❤️', '💖', '💕'][i % 3];
+          hEl.style.left = (rect.left + rect.width / 2) + 'px';
+          hEl.style.top = (rect.top + 30) + 'px';
+          hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+          document.body.appendChild(hEl);
+          (function (el) { setTimeout(function () { el.remove(); }, 1100); })(hEl);
+        }
       });
 
       moonWidget.addEventListener('click', function () {
@@ -522,14 +662,12 @@
         else { audio.pause(); this.textContent = '🔇 مكتوم'; }
       });
 
-      document.getElementById('toggle-code').addEventListener('click', function () {
-        codeStrip.classList.toggle('hidden');
-      });
-
       document.getElementById('replay-btn').addEventListener('click', function () {
         letterOpened = false;
         t0 = Date.now();
-        buildSandHeartTargets();
+        phraseCycleStart = performance.now();
+        buildHeartGrains();
+        buildPhraseGrains();
         loveReveal.classList.remove('show');
         envelope.classList.remove('opened');
         tapCaption.style.opacity = '1';
