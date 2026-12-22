@@ -280,6 +280,34 @@
       100% { opacity: 0; transform: translate(var(--dx, 0px), -85px) scale(1.25); }
     }
 
+    /* قلب + كلمة بحبك عند الضغط في أي مكان */
+    .tap-love {
+      position: fixed;
+      pointer-events: none;
+      z-index: 55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transform: translate(-50%, -50%);
+      animation: tapLoveFloat 1.35s ease-out forwards;
+    }
+    .tap-love .heart {
+      font-size: 28px;
+      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.75));
+    }
+    .tap-love .word {
+      font-size: 14px;
+      font-weight: 900;
+      color: #fde68a;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      white-space: nowrap;
+    }
+    @keyframes tapLoveFloat {
+      0% { opacity: 1; transform: translate(-50%, -30%) scale(0.75); }
+      100% { opacity: 0; transform: translate(-50%, -140%) scale(1.25); }
+    }
+
     .hud {
       position: fixed;
       bottom: 22px;
@@ -349,41 +377,31 @@
           <stop offset="100%" stop-color="#fecdd3"/>
         </radialGradient>
       </defs>
-      <!-- الذيل -->
       <path class="cat-tail" d="M90 92 Q118 82 114 55 Q111 45 103 50" fill="none" stroke="url(#furGrad)" stroke-width="9" stroke-linecap="round"/>
-      <!-- الجسم -->
       <ellipse cx="66" cy="86" rx="31" ry="24" fill="url(#furGrad)"/>
-      <!-- الرجلين -->
       <ellipse cx="50" cy="106" rx="9" ry="11" fill="#fff1f2"/>
       <ellipse cx="76" cy="106" rx="9" ry="11" fill="#fff1f2"/>
-      <!-- طوق وردي صغير -->
       <path d="M44 68 Q62 76 78 68" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
       <circle cx="61" cy="73" r="4" fill="#fde047"/>
-      <!-- الإيد اللي بتلعب -->
       <g class="cat-paw">
         <ellipse cx="42" cy="80" rx="10" ry="7.5" fill="#ffffff" stroke="#fda4af" stroke-width="1"/>
         <circle cx="37" cy="80" r="2.2" fill="#fb7185"/>
       </g>
-      <!-- الرأس -->
       <circle cx="60" cy="52" r="24" fill="url(#furGrad)"/>
-      <!-- الأذنين -->
       <g class="cat-ear-l">
         <polygon points="40,39 36,16 54,30" fill="#ffffff"/>
         <polygon points="41,36 39,21 51,31" fill="#fda4af"/>
       </g>
       <polygon points="69,30 84,15 82,40" fill="#ffffff"/>
       <polygon points="71,31 81,21 79,37" fill="#fda4af"/>
-      <!-- العيون -->
       <ellipse cx="51" cy="51" rx="4.2" ry="5" fill="#1e1b4b"/>
       <circle cx="52.6" cy="49" r="1.6" fill="#ffffff"/>
       <ellipse cx="69" cy="51" rx="4.2" ry="5" fill="#1e1b4b"/>
       <circle cx="70.6" cy="49" r="1.6" fill="#ffffff"/>
-      <!-- الخدود والأنف -->
       <ellipse cx="44" cy="59" rx="5" ry="2.8" fill="#fda4af" opacity="0.65"/>
       <ellipse cx="76" cy="59" rx="5" ry="2.8" fill="#fda4af" opacity="0.65"/>
       <polygon points="60,55 56.5,59 63.5,59" fill="#fb7185"/>
       <path d="M56 61.5 Q60 65 64 61.5" fill="none" stroke="#9f1239" stroke-width="1.6" stroke-linecap="round"/>
-      <!-- الشوارب -->
       <line x1="34" y1="55" x2="45" y2="57" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
       <line x1="34" y1="61" x2="45" y2="60" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
       <line x1="75" y1="57" x2="86" y2="55" stroke="#fda4af" stroke-width="1.2" opacity="0.8"/>
@@ -420,6 +438,7 @@
       var entered = false;
       var letterOpened = false;
       var t0 = Date.now();
+      var enterPerf = 0;
       var wishIdx = 0;
       var wishes = [
         'ربنا يخليكي ليا وميحرمنيش من ضحكتك أبدًا',
@@ -430,9 +449,12 @@
 
       var stars = [];
       var heartGrains = [];
-      var phraseGrains = [];
+      var goldPhraseGrains = [];
+      var goldShower = [];
       var phraseCycleStart = 0;
-      var PHRASE_INTERVAL = 5000; // كل 5 ثواني
+      var PHRASE_INTERVAL = 5000; // كل 5 ثواني ينزل ذهب جديد فوق الجملة
+      var goldRoseActive = false;
+      var goldRoseProgress = 0;
 
       function isInsideHeart(x, y) {
         var a = x * x + y * y - 1;
@@ -454,11 +476,11 @@
       // قلب كبير وممتلئ من جوه وشفاف سنة
       function buildHeartGrains() {
         var cx = w * 0.5;
-        var cy = h * 0.44;
-        var scale = Math.min(w, h) * 0.24;
+        var cy = h * 0.46;
+        var scale = Math.min(w, h) * 0.25;
         var colors = ['#ffe4e6', '#fda4af', '#fb7185', '#f472b6', '#fce7f3'];
         var list = [];
-        var count = 560;
+        var count = 580;
         var tries = 0;
         while (list.length < count && tries < 12000) {
           tries++;
@@ -474,29 +496,29 @@
             speed: 0.018 + Math.random() * 0.022,
             size: 1.4 + Math.random() * 2.2,
             color: colors[Math.floor(Math.random() * colors.length)],
-            alpha: 0.28 + Math.random() * 0.28 // شفاف سنة
+            alpha: 0.26 + Math.random() * 0.26
           });
         }
         heartGrains = list;
       }
 
-      // جملة "انتي اغلي حاجه عندي" تتحول لذرات تراب تنزل وتتجمع كل 5 ثواني
-      function buildPhraseGrains() {
+      // جملة "انتي اغلي حاجه عندي" باللون الذهبي الواضح وتبقى موجودة باستمرار
+      function buildGoldPhraseGrains() {
         var off = document.createElement('canvas');
         var octx = off.getContext('2d');
-        off.width = Math.min(w * 0.92, 680);
+        off.width = Math.min(w * 0.94, 720);
         off.height = 120;
-        var fontSize = Math.max(24, Math.min(48, Math.floor(off.width / 12)));
+        var fontSize = Math.max(26, Math.min(50, Math.floor(off.width / 11.5)));
         octx.clearRect(0, 0, off.width, off.height);
         octx.fillStyle = '#fff';
-        octx.font = '800 ' + fontSize + 'px "Segoe UI", Tahoma, sans-serif';
+        octx.font = '900 ' + fontSize + 'px "Segoe UI", Tahoma, sans-serif';
         octx.textAlign = 'center';
         octx.textBaseline = 'middle';
         octx.fillText('انتي اغلي حاجه عندي', off.width / 2, off.height / 2);
 
         var data = octx.getImageData(0, 0, off.width, off.height).data;
         var pts = [];
-        var step = 5;
+        var step = 4;
         for (var y = 0; y < off.height; y += step) {
           for (var x = 0; x < off.width; x += step) {
             if (data[(y * off.width + x) * 4 + 3] > 128) {
@@ -507,18 +529,84 @@
 
         var startX = (w - off.width) / 2;
         var startY = h * 0.16;
-        var palette = ['#fff1f2', '#fecdd3', '#fda4af', '#fde68a'];
-        phraseGrains = pts.map(function (p) {
+        var palette = ['#fef08a', '#facc15', '#eab308', '#fde68a', '#fffbeb'];
+        goldPhraseGrains = pts.map(function (p) {
           return {
-            x: startX + p.x + (Math.random() - 0.5) * 90,
-            y: -20 - Math.random() * 140,
+            x: startX + p.x + (Math.random() - 0.5) * 80,
+            y: -25 - Math.random() * 190,
             tx: startX + p.x,
             ty: startY + p.y,
-            size: 1.5 + Math.random() * 1.4,
+            size: 1.7 + Math.random() * 1.5,
             color: palette[Math.floor(Math.random() * palette.length)],
-            delay: Math.random() * 0.65
+            delay: Math.random() * 0.7
           };
         });
+      }
+
+      // رذاذ ذهب ينزل على الجملة كل 5 ثواني كأنه ذهب بينزل على الأرض
+      function spawnGoldShower() {
+        var palette = ['#fef08a', '#facc15', '#fde047', '#f59e0b'];
+        for (var i = 0; i < 65; i++) {
+          goldShower.push({
+            x: w * 0.12 + Math.random() * w * 0.76,
+            y: -15 - Math.random() * 120,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: 1.5 + Math.random() * 2.2,
+            size: 1.5 + Math.random() * 2.2,
+            life: 1,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      // رسم وردة ذهبية تنزل بعد 10 ثواني
+      function drawGoldRose(cx, cy, progress) {
+        if (progress <= 0) return;
+        var p = Math.min(1, progress);
+        var y = cy - (1 - p) * 180;
+        var scale = Math.min(w, h) * 0.0022 * (0.4 + p * 0.6);
+
+        ctx.save();
+        ctx.translate(cx, y);
+        ctx.rotate(Math.sin(performance.now() * 0.0012) * 0.08);
+        ctx.scale(scale, scale);
+        ctx.globalAlpha = Math.min(1, p * 1.2);
+        ctx.shadowBlur = 22;
+        ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
+
+        // ساق ذهبي
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 12);
+        ctx.quadraticCurveTo(8, 52, 0, 96);
+        ctx.stroke();
+
+        // ورقتان ذهبيتان على الساق
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.ellipse(-15, 56, 16, 7, -0.45, 0, Math.PI * 2);
+        ctx.ellipse(15, 66, 16, 7, 0.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        // بتلات الوردة الذهبية
+        var petalColors = ['#ca8a04', '#eab308', '#facc15', '#fef08a'];
+        for (var r = 0; r < 4; r++) {
+          var count = 6 - r;
+          var rad = 32 - r * 6;
+          for (var i = 0; i < count; i++) {
+            var ang = (Math.PI * 2 * i) / count + r * 0.45;
+            ctx.save();
+            ctx.rotate(ang);
+            ctx.fillStyle = petalColors[r];
+            ctx.beginPath();
+            ctx.ellipse(0, -rad * 0.55, rad * 0.52, rad * 0.72, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        ctx.restore();
       }
 
       function resize() {
@@ -526,7 +614,7 @@
         h = canvas.height = window.innerHeight;
         buildStars();
         buildHeartGrains();
-        buildPhraseGrains();
+        buildGoldPhraseGrains();
       }
       resize();
       window.addEventListener('resize', resize);
@@ -561,28 +649,59 @@
             ctx.restore();
           }
 
-          // دورة كل 5 ثواني لجملة "انتي اغلي حاجه عندي" بالتراب
+          // جملة "انتي اغلي حاجه عندي" باللون الذهبي الواضح وتبقى موجودة باستمرار
           var cycleAge = now - phraseCycleStart;
           if (cycleAge >= PHRASE_INTERVAL) {
             phraseCycleStart = now;
-            cycleAge = 0;
-            buildPhraseGrains();
+            spawnGoldShower();
+            for (var m = 0; m < goldPhraseGrains.length; m++) {
+              goldPhraseGrains[m].y -= 28 + Math.random() * 26;
+            }
           }
           var pElapsed = cycleAge / 1000;
-          var scatter = pElapsed > 3.6 ? (pElapsed - 3.6) * 2.2 : 0;
 
-          for (var k = 0; k < phraseGrains.length; k++) {
-            var pg = phraseGrains[k];
+          for (var k = 0; k < goldPhraseGrains.length; k++) {
+            var pg = goldPhraseGrains[k];
             if (pElapsed < pg.delay) continue;
-            pg.x += (pg.tx - pg.x) * 0.065 + (Math.random() - 0.5) * scatter;
-            pg.y += (pg.ty - pg.y) * 0.065 + scatter * 0.9;
+            pg.x += (pg.tx - pg.x) * 0.085;
+            pg.y += (pg.ty - pg.y) * 0.085;
             ctx.save();
-            ctx.globalAlpha = Math.max(0, 1 - scatter * 0.45);
+            ctx.globalAlpha = 0.96;
             ctx.fillStyle = pg.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
             ctx.beginPath();
             ctx.arc(pg.x, pg.y, pg.size, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
+          }
+
+          // رذاذ الذهب اللي بينزل كل 5 ثواني
+          for (var sh = goldShower.length - 1; sh >= 0; sh--) {
+            var d = goldShower[sh];
+            d.x += d.vx;
+            d.y += d.vy;
+            d.life -= 0.008;
+            if (d.life <= 0 || d.y > h) {
+              goldShower.splice(sh, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = d.life * 0.85;
+            ctx.fillStyle = d.color;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // الوردة الذهبية بعد 10 ثواني من الدخول
+          if ((now - enterPerf) >= 10000) {
+            goldRoseActive = true;
+          }
+          if (goldRoseActive) {
+            goldRoseProgress = Math.min(1, goldRoseProgress + 0.015);
+            drawGoldRose(w * 0.78, h * 0.56, goldRoseProgress);
           }
         }
 
@@ -608,9 +727,13 @@
         if (entered) return;
         entered = true;
         t0 = Date.now();
+        enterPerf = performance.now();
         phraseCycleStart = performance.now();
+        goldRoseActive = false;
+        goldRoseProgress = 0;
         buildHeartGrains();
-        buildPhraseGrains();
+        buildGoldPhraseGrains();
+        spawnGoldShower();
         try { audio.play(); } catch (e) {}
         gate.classList.add('hidden');
         hud.style.display = 'flex';
@@ -618,63 +741,14 @@
         runSequence();
       };
 
-      catActor.addEventListener('click', function () {
-        catActor.classList.remove('is-playing');
-        void catActor.offsetWidth;
-        catActor.classList.add('is-playing');
-        catBubble.classList.add('show');
-        setTimeout(function () { catBubble.classList.remove('show'); }, 2600);
-
-        var rect = catActor.getBoundingClientRect();
-        for (var i = 0; i < 6; i++) {
-          var hEl = document.createElement('div');
-          hEl.className = 'pop-heart';
-          hEl.textContent = ['❤️', '💖', '💕'][i % 3];
-          hEl.style.left = (rect.left + rect.width / 2) + 'px';
-          hEl.style.top = (rect.top + 30) + 'px';
-          hEl.style.setProperty('--dx', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
-          document.body.appendChild(hEl);
-          (function (el) { setTimeout(function () { el.remove(); }, 1100); })(hEl);
-        }
-      });
-
-      moonWidget.addEventListener('click', function () {
-        wishBubble.textContent = wishes[wishIdx];
-        wishBubble.classList.add('show');
-        wishIdx = (wishIdx + 1) % wishes.length;
-      });
-
-      envelope.addEventListener('click', function () {
-        if (letterOpened) return;
-        letterOpened = true;
-        envelope.classList.add('opened');
-        tapCaption.style.opacity = '0';
-        setTimeout(function () {
-          envelopeOuter.style.opacity = '0';
-          envelopeOuter.style.pointerEvents = 'none';
-          loveReveal.classList.add('show');
-          typedEl.textContent = 'بحبك يا سيرا ❤️';
-        }, 1000);
-      });
-
-      document.getElementById('toggle-audio').addEventListener('click', function () {
-        if (audio.paused) { audio.play(); this.textContent = '🔊 الصوت'; }
-        else { audio.pause(); this.textContent = '🔇 مكتوم'; }
-      });
-
-      document.getElementById('replay-btn').addEventListener('click', function () {
-        letterOpened = false;
-        t0 = Date.now();
-        phraseCycleStart = performance.now();
-        buildHeartGrains();
-        buildPhraseGrains();
-        loveReveal.classList.remove('show');
-        envelope.classList.remove('opened');
-        tapCaption.style.opacity = '1';
-        envelopeOuter.style.opacity = '1';
-        envelopeOuter.style.pointerEvents = 'auto';
-      });
-    })();
-  </script>
-</body>
-</html>
+      // الضغط في أي مكان جوه الصفحة يطلع قلب + كلمة "بحبك"
+      document.addEventListener('pointerdown', function (e) {
+        if (!entered) return;
+        if (e.target.closest('#hud') || e.target.closest('#cat-actor') || e.target.closest('#moon-widget') || e.target.closest('#envelope')) return;
+        var box = document.createElement('div');
+        box.className = 'tap-love';
+        box.style.left = e.clientX + 'px';
+        box.style.top = e.clientY + 'px';
+        box.innerHTML = '<span class="heart">💛</span><span class="word">بحبك</span>';
+        document.body.appendChild(box);
+        setTimeout(function () { box.remove(); }, 1350);
